@@ -1,0 +1,57 @@
+{
+  "lockbox_version": "5.0-memory-sealed-pre-code",
+  "sealed_utc": "2026-12-01T13:35:54.839070+00:00",
+  "protocol": "Sealed BEFORE any v5.0 memory-fate code edits; strictly Direct Ex Vivo via IEDB /tcell_export (ZERO Primary induction in vitro or Engineered records; bans predicted HLA restriction); 0% overlap with ALL prior CD8+ (edit<3) and CD4+ (7-mer, incl. Suites 1-8 + TLimmuno2).",
+  "cd8_exclusion_peptides": 7340,
+  "cd4_exclusion_peptides": 32084,
+  "cohorts": {
+    "lockbox_9a_cd8_exvivo_memory_recall": {
+      "file": "lockbox_9a_cd8_exvivo_memory_recall.tsv.gz",
+      "track": "cd8",
+      "sha256": "966da2e8e0b86f5412b6d805a324bcd7caca04211f9728ddbc97a11e9c2bcd68",
+      "n_total": 587,
+      "n_pos": 276,
+      "n_neg": 311,
+      "n_alleles": 42,
+      "n_alleles_intra_ge5": 7,
+      "min_pub_year": 1998,
+      "max_pub_year": 2026
+    },
+    "lockbox_9b_cd4_exvivo_memory_recall": {
+      "file": "lockbox_9b_cd4_exvivo_memory_recall.tsv.gz",
+      "track": "cd4",
+      "sha256": "c972795acd11cb9db9c74ea9b9d03336e2e4bfc0d73b88d7d57a2a65a5a3d2cb",
+      "n_total": 11,
+      "n_pos": 7,
+      "n_neg": 4,
+      "n_alleles": 4,
+      "n_alleles_intra_ge5": 0,
+      "min_pub_year": 2018,
+      "max_pub_year": 2021
+    },
+    "lockbox_9c_cd8_chronic_cancer": {
+      "file": "lockbox_9c_cd8_chronic_cancer.tsv.gz",
+      "track": "cd8",
+      "sha256": "08a32baeb06cbc27f132eb1a724a38a2281b8e5f14882318d44e7e4ded7f659d",
+      "n_total": 616,
+      "n_pos": 469,
+      "n_neg": 147,
+      "n_alleles": 29,
+      "n_alleles_intra_ge5": 5,
+      "min_pub_year": 2002,
+      "max_pub_year": 2026
+    },
+    "lockbox_9d_cd8_latent_cmv_ebv": {
+      "file": "lockbox_9d_cd8_latent_cmv_ebv.tsv.gz",
+      "track": "cd8",
+      "sha256": "bcaf4585f58b31d3a36f4675409ce1afd22603fc145f5db9e8dc1983d199675d",
+      "n_total": 124,
+      "n_pos": 89,
+      "n_neg": 35,
+      "n_alleles": 26,
+      "n_alleles_intra_ge5": 1,
+      "min_pub_year": 1993,
+      "max_pub_year": 2026
+    }
+  }
+}

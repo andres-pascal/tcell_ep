@@ -1,0 +1,31 @@
+{
+  "lockbox_version": "1.0-sealed-pre-v3",
+  "sealed_utc": "2026-12-01T00:54:28.524639+00:00",
+  "protocol": "Sealed BEFORE any v3 model modifications; evaluated ONCE blind after v3 freeze.",
+  "cohorts": {
+    "lockbox_6a_cd8_virgin_2025": {
+      "file": "lockbox_6a_cd8_virgin_2025.tsv.gz",
+      "sha256": "83f9643941fc27c9c3887950286d6578b9e11945e37b23d74eb218c704f04878",
+      "n_total": 531,
+      "n_pos": 208,
+      "n_neg": 323,
+      "n_alleles": 51
+    },
+    "lockbox_6b_cd8_double_cold": {
+      "file": "lockbox_6b_cd8_double_cold.tsv.gz",
+      "sha256": "0910c6d811db2c4f868aebcc4f1e8fd987be7fd3b0609e793548b62cc426f79c",
+      "n_total": 777,
+      "n_pos": 428,
+      "n_neg": 349,
+      "n_alleles": 16
+    },
+    "lockbox_6c_cd4_virgin": {
+      "file": "lockbox_6c_cd4_virgin.tsv.gz",
+      "sha256": "f56739cbf3ee839808f63a1adda16f081da4f5cad758e90310413ddecb2732d4",
+      "n_total": 602,
+      "n_pos": 341,
+      "n_neg": 261,
+      "n_alleles": 41
+    }
+  }
+}

@@ -1,0 +1,51 @@
+regime: autoimmune
+description: "Autoantígenos humanos / enfermedades autoinmunes y biológicos gene-null: modelado explícito de escape tímico críptico (BA competente + EL tímico bajo/moderado, sin veto vacunal anti-self)."
+prior_prevalence:
+  cd8_presented: 0.15
+  cd4_presented: 0.25
+  max_penetrance_c: 0.60
+
+processing:
+  prefer_immunoproteasome: false
+  require_surface_for_cd8: false
+  flag_nglycosylation_sequons: true
+  track_kinetic_phase: false
+
+tolerance:
+  koncz_optimal_distance: 0.35
+  koncz_bandwidth: 0.40
+  strict_eukaryotic_self_filter: false
+  check_microbiome_treg: false
+  use_dai_stratification: false
+  treg_janus_threshold: 8.0
+  disable_foreign_self_veto: true
+
+weights_cd8:
+  intercept: -1.35
+  presentation: 1.25
+  stability: 0.70
+  processing: 0.30
+  bulge_tcr: 0.55
+  tolerance_koncz: 0.15
+  foreignness: 0.10
+  omics_context: 0.30
+
+weights_cd4:
+  intercept: -1.15
+  presentation: 1.25
+  register_pfr: 0.45
+  apl_3d_processing: 0.60
+  dm_stability: 0.85
+  tolerance_koncz: 0.10
+  tb_linkage: 0.45
+
+warnings:
+  - "Modo autoinmune / autoantígeno humano activo: el veto vacunal anti-self está desactivado para evaluar epítopos crípticos que escapan a la deleción tímica (NO usar este régimen para diseñar vacunas profilácticas)."
+
+memory_fate:
+  default_kinetics: chronic_persistent
+  tcm_prior: 0.45
+  tfh_memory_prior: 0.60
+  constitutive_proteasome_trm_weight: 0.55
+  cd4_help_dependency: 0.70
+  exhaustion_sensitivity: 0.50

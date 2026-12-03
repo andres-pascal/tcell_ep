@@ -1,0 +1,3927 @@
+{
+  "version": "v7.2.1-manuscript-authoritative",
+  "generated_utc": "2026-12-02T13:57:00.414054+00:00",
+  "frozen_model_integrity": {
+    "weights_retrained": false,
+    "code_fixes_applied": [
+      "B1_mechanistic_v72_pbmc_autoimmune",
+      "B2_soft_gate_before_bayes_prior_shift_and_6dp",
+      "B3_mondrian_vs_heuristic_separation",
+      "B4_portable_paths_and_yaml_keys",
+      "B5_pbmc_untyped_allele_cli_and_clean_clone"
+    ],
+    "cd8_bundle": {
+      "path": "data/benchmark_h2h/models_v7_2/cd8_pruned_v7_2_manuscript_le2023.joblib",
+      "dev_n": 3664,
+      "train_prevalence": 0.593886,
+      "biophysical_features": 11,
+      "train_only_assay_covariates": 2,
+      "temp_a_lower_bound_clamped": 0.15,
+      "anchor_weights_lower_bound_clamped": [
+        0.35,
+        0.35,
+        0.35
+      ],
+      "blend_weights": {
+        "anchor": 0.4,
+        "logloss": 0.35,
+        "rank": 0.0,
+        "linear": 0.25
+      }
+    },
+    "cd4_bundle": {
+      "path": "data/benchmark_h2h/models_v7_2/cd4_pruned_v7_2_manuscript_le2023.joblib",
+      "dev_n": 2918,
+      "train_prevalence": 0.549692,
+      "biophysical_features": 13,
+      "train_only_assay_covariates": 2,
+      "blend_weights": {
+        "anchor": 0.55,
+        "logloss": 0.2,
+        "rank": 0.0,
+        "linear": 0.25
+      }
+    }
+  },
+  "deduplicated_benchmark_inventory": {
+    "total_suites_audited": 12,
+    "valid_performance_suites": 10,
+    "demoted_or_confounder_dissection_suites": [
+      "11B_pooled_confounder_dissection",
+      "11D_demoted_study_confounded"
+    ],
+    "total_rows_all_12": 4885,
+    "unique_peptides_all_12": 4849,
+    "unique_peptides_cd8": 2270,
+    "unique_peptides_cd4": 2579,
+    "cross_suite_exact_peptide_overlaps": 0,
+    "unique_numeric_pmids_all_12": 80,
+    "shared_pmids_11c_12c": [
+      "29899743",
+      "31044023"
+    ]
+  },
+  "external_sota_temporal_cutoffs": {
+    "v7_2_1_manuscript": {
+      "cutoff": "<=2023 (DEV); uses NetMHCpan-4.2f -BA backbone on CD8+",
+      "tesla_status": "CLEAN (0 exact, 0 edit<=2)",
+      "suite13_status": "STRICTLY BLIND Stage-2"
+    },
+    "BigMHC-EL/IM": {
+      "release": "July 2023 (Nat. Mach. Intell.)",
+      "tesla_status": "CONTAMINATED (PRIME-1.0/2.0 included TESLA)",
+      "suite13_status": "STRICTLY BLIND (fairest temporal match to v7.2)"
+    },
+    "NetMHCIIpan-4.3k": {
+      "release": "Nov 2023 (Sci. Adv.)",
+      "suite13_status": "STRICTLY BLIND (Berkson pre-filtered on 13C)"
+    },
+    "NetMHCstabpan-1.0": {
+      "release": "June 2016 (J. Immunol.; 68 HLA-A/B alleles, 0 HLA-C)",
+      "tesla_status": "STRICTLY BLIND",
+      "suite13_status": "STRICTLY BLIND"
+    },
+    "IEDB_Calis": {
+      "release": "2013",
+      "suite13_status": "STRICTLY BLIND"
+    },
+    "IEDB_7Allele": {
+      "release": "2015 (+ NetMHCIIpan-4.3k backend; %Rank_EL in benchmark wrapper)",
+      "suite13_status": "STRICTLY BLIND (Berkson on 13C)"
+    },
+    "PRIME-2.1": {
+      "release": "2024 / May 2025",
+      "tesla_status": "CONTAMINATED pool (PRIME-2.0)",
+      "suite13_status": "BORDERLINE / POST-2023"
+    },
+    "NetMHCpan-4.2f": {
+      "release": "Aug 2025 (Front. Immunol.; -BA only, no epitope heads)",
+      "suite13_status": "POST-2023 (EL/BA only, shared by v7.2)"
+    },
+    "MixMHCpred-3.0": {
+      "release": "2025 (Genome Med.)",
+      "suite13_status": "POST-2023 (EL only)"
+    },
+    "MixMHC2pred-2.1-beta1.2": {
+      "release": "Jul/Aug 2026",
+      "suite13_status": "MID-2026 (+2.6 yr advantage over v7.2 <=2023 on 13C)"
+    },
+    "MHCflurry-2.3.0": {
+      "release": "Sept 2026 weights (20260928)",
+      "suite13_status": "LATE-2026 (+2.8 yr advantage over v7.2 <=2023 on 13A/13D)"
+    }
+  },
+  "cohorts": {
+    "TESLA_3B": {
+      "n": 520,
+      "n_pos": 35,
+      "prevalence": 0.0673,
+      "models": {
+        "NetMHCpan-4.2_EL": {
+          "pooled_auroc": 0.7983,
+          "pooled_ci95": [
+            0.7372,
+            0.8551
+          ],
+          "auprc": 0.2342,
+          "wintra_auroc": 0.7923,
+          "wintra_ci95": [
+            0.7291,
+            0.8522
+          ],
+          "n_strata": 6,
+          "top20": 6,
+          "top20_ci95": [
+            3.0,
+            11.0
+          ],
+          "top50": 10
+        },
+        "NetMHCpan-4.2_BA": {
+          "pooled_auroc": 0.7957,
+          "pooled_ci95": [
+            0.7391,
+            0.8496
+          ],
+          "auprc": 0.1745,
+          "wintra_auroc": 0.7797,
+          "wintra_ci95": [
+            0.7098,
+            0.8447
+          ],
+          "n_strata": 6,
+          "top20": 3,
+          "top20_ci95": [
+            0.0,
+            6.0
+          ],
+          "top50": 10
+        },
+        "PRIME-2.1": {
+          "pooled_auroc": 0.8023,
+          "pooled_ci95": [
+            0.752,
+            0.8518
+          ],
+          "auprc": 0.1719,
+          "wintra_auroc": 0.7746,
+          "wintra_ci95": [
+            0.7104,
+            0.8326
+          ],
+          "n_strata": 6,
+          "top20": 4,
+          "top20_ci95": [
+            1.0,
+            7.0
+          ],
+          "top50": 8
+        },
+        "MixMHCpred-3.0": {
+          "pooled_auroc": 0.8108,
+          "pooled_ci95": [
+            0.7598,
+            0.86
+          ],
+          "auprc": 0.202,
+          "wintra_auroc": 0.7951,
+          "wintra_ci95": [
+            0.7323,
+            0.854
+          ],
+          "n_strata": 6,
+          "top20": 3,
+          "top20_ci95": [
+            1.0,
+            8.0
+          ],
+          "top50": 12
+        },
+        "BigMHC-IM_SOTA_raw": {
+          "pooled_auroc": 0.8744,
+          "pooled_ci95": [
+            0.8299,
+            0.9166
+          ],
+          "auprc": 0.3751,
+          "wintra_auroc": 0.8965,
+          "wintra_ci95": [
+            0.8495,
+            0.9388
+          ],
+          "n_strata": 6,
+          "top20": 10,
+          "top20_ci95": [
+            6.0,
+            14.0
+          ],
+          "top50": 19,
+          "ece_10bin": 0.1753,
+          "ece_10quant": 0.1753,
+          "brier": 0.0914,
+          "bss_vs_const_prev": -0.4559
+        },
+        "BigMHC-IM_SOTA_Prior05": {
+          "pooled_auroc": 0.8744,
+          "pooled_ci95": [
+            0.8299,
+            0.9166
+          ],
+          "auprc": 0.3751,
+          "wintra_auroc": 0.8965,
+          "wintra_ci95": [
+            0.8495,
+            0.9388
+          ],
+          "n_strata": 6,
+          "top20": 10,
+          "top20_ci95": [
+            6.0,
+            14.0
+          ],
+          "top50": 19,
+          "ece_10bin": 0.0456,
+          "ece_10quant": 0.0533,
+          "brier": 0.0601,
+          "bss_vs_const_prev": 0.0419
+        },
+        "v7_2_CD8_FaseI": {
+          "pooled_auroc": 0.8221,
+          "pooled_ci95": [
+            0.7708,
+            0.8726
+          ],
+          "auprc": 0.2283,
+          "wintra_auroc": 0.8184,
+          "wintra_ci95": [
+            0.7558,
+            0.8727
+          ],
+          "n_strata": 6,
+          "top20": 6,
+          "top20_ci95": [
+            2.0,
+            9.0
+          ],
+          "top50": 14,
+          "ece_10bin": 0.2695,
+          "ece_10quant": 0.2695,
+          "brier": 0.1331,
+          "bss_vs_const_prev": -1.1209
+        },
+        "v7_2_1_CD8_Pruned11_Prior05": {
+          "pooled_auroc": 0.8148,
+          "pooled_ci95": [
+            0.7587,
+            0.8705
+          ],
+          "auprc": 0.2653,
+          "wintra_auroc": 0.8105,
+          "wintra_ci95": [
+            0.745,
+            0.8688
+          ],
+          "n_strata": 6,
+          "top20": 7,
+          "top20_ci95": [
+            3.0,
+            11.0
+          ],
+          "top50": 12,
+          "ece_10bin": 0.0171,
+          "ece_10quant": 0.057,
+          "brier": 0.0619,
+          "bss_vs_const_prev": 0.0141
+        }
+      },
+      "paired": [
+        {
+          "model_a": "v7_2_1_CD8_Pruned11_Prior05",
+          "model_b": "NetMHCpan-4.2_EL",
+          "delta_pooled": 0.0165,
+          "p_delong_pooled": 0.5739,
+          "p_boot_pooled": 0.571,
+          "delta_wintra": 0.0182,
+          "delta_wintra_ci95": [
+            -0.0392,
+            0.0748
+          ],
+          "p_boot_wintra": 0.553
+        },
+        {
+          "model_a": "v7_2_1_CD8_Pruned11_Prior05",
+          "model_b": "PRIME-2.1",
+          "delta_pooled": 0.0125,
+          "p_delong_pooled": 0.65242,
+          "p_boot_pooled": 0.607,
+          "delta_wintra": 0.0359,
+          "delta_wintra_ci95": [
+            -0.0298,
+            0.1009
+          ],
+          "p_boot_wintra": 0.269
+        },
+        {
+          "model_a": "v7_2_1_CD8_Pruned11_Prior05",
+          "model_b": "MixMHCpred-3.0",
+          "delta_pooled": 0.0039,
+          "p_delong_pooled": 0.86234,
+          "p_boot_pooled": 0.819,
+          "delta_wintra": 0.0154,
+          "delta_wintra_ci95": [
+            -0.0356,
+            0.0665
+          ],
+          "p_boot_wintra": 0.536
+        },
+        {
+          "model_a": "v7_2_CD8_FaseI",
+          "model_b": "NetMHCpan-4.2_EL",
+          "delta_pooled": 0.0238,
+          "p_delong_pooled": 0.40066,
+          "p_boot_pooled": 0.384,
+          "delta_wintra": 0.0261,
+          "delta_wintra_ci95": [
+            -0.0285,
+            0.0794
+          ],
+          "p_boot_wintra": 0.378
+        },
+        {
+          "model_a": "v7_2_CD8_FaseI",
+          "model_b": "PRIME-2.1",
+          "delta_pooled": 0.0198,
+          "p_delong_pooled": 0.4442,
+          "p_boot_pooled": 0.392,
+          "delta_wintra": 0.0438,
+          "delta_wintra_ci95": [
+            -0.0101,
+            0.0996
+          ],
+          "p_boot_wintra": 0.117
+        }
+      ],
+      "cluster_df5_patient_audit": {
+        "v7_2_1_CD8_Pruned11_Prior05": {
+          "per_patient": {
+            "TESLA_P1": 0.7656,
+            "TESLA_P10": 0.9524,
+            "TESLA_P12": 0.7397,
+            "TESLA_P16": 0.8023,
+            "TESLA_P2": 0.8602,
+            "TESLA_P3": 0.816
+          },
+          "unweighted_mean": 0.8227,
+          "df5_t_ci95": [
+            0.743,
+            0.9024
+          ]
+        },
+        "v7_2_CD8_FaseI": {
+          "per_patient": {
+            "TESLA_P1": 0.8044,
+            "TESLA_P10": 0.9286,
+            "TESLA_P12": 0.8527,
+            "TESLA_P16": 0.8136,
+            "TESLA_P2": 0.8199,
+            "TESLA_P3": 0.787
+          },
+          "unweighted_mean": 0.8344,
+          "df5_t_ci95": [
+            0.7809,
+            0.8879
+          ]
+        },
+        "NetMHCpan-4.2_EL": {
+          "per_patient": {
+            "TESLA_P1": 0.7177,
+            "TESLA_P10": 0.9464,
+            "TESLA_P12": 0.7534,
+            "TESLA_P16": 0.7373,
+            "TESLA_P2": 0.914,
+            "TESLA_P3": 0.7922
+          },
+          "unweighted_mean": 0.8102,
+          "df5_t_ci95": [
+            0.7087,
+            0.9117
+          ]
+        },
+        "PRIME-2.1": {
+          "per_patient": {
+            "TESLA_P1": 0.7854,
+            "TESLA_P10": 0.7976,
+            "TESLA_P12": 0.8048,
+            "TESLA_P16": 0.8658,
+            "TESLA_P2": 0.8804,
+            "TESLA_P3": 0.6834
+          },
+          "unweighted_mean": 0.8029,
+          "df5_t_ci95": [
+            0.7293,
+            0.8765
+          ]
+        }
+      },
+      "lopo_pruned11_pooled_range": [
+        0.7933,
+        0.8366
+      ],
+      "lopo_pruned11_bss_range": [
+        0.0068,
+        0.0197
+      ],
+      "prior_sensitivity_sweep_exact": [
+        {
+          "target_prior": 0.02,
+          "auroc": 0.814816,
+          "delta_auroc_vs_05": 2.9e-05,
+          "spearman_vs_05": 1.0,
+          "ece_10quant": 0.0608,
+          "brier": 0.0645,
+          "bss_vs_const_prev": -0.0273
+        },
+        {
+          "target_prior": 0.04,
+          "auroc": 0.814816,
+          "delta_auroc_vs_05": 2.9e-05,
+          "spearman_vs_05": 1.0,
+          "ece_10quant": 0.0583,
+          "brier": 0.0625,
+          "bss_vs_const_prev": 0.0037
+        },
+        {
+          "target_prior": 0.05,
+          "auroc": 0.814786,
+          "delta_auroc_vs_05": 0.0,
+          "spearman_vs_05": 1.0,
+          "ece_10quant": 0.057,
+          "brier": 0.0619,
+          "bss_vs_const_prev": 0.0141
+        },
+        {
+          "target_prior": 0.0673,
+          "auroc": 0.814786,
+          "delta_auroc_vs_05": 0.0,
+          "spearman_vs_05": 1.0,
+          "ece_10quant": 0.0549,
+          "brier": 0.0613,
+          "bss_vs_const_prev": 0.024
+        },
+        {
+          "target_prior": 0.08,
+          "auroc": 0.814786,
+          "delta_auroc_vs_05": 0.0,
+          "spearman_vs_05": 1.0,
+          "ece_10quant": 0.0574,
+          "brier": 0.0612,
+          "bss_vs_const_prev": 0.0248
+        },
+        {
+          "target_prior": 0.2,
+          "auroc": 0.814786,
+          "delta_auroc_vs_05": 0.0,
+          "spearman_vs_05": 1.0,
+          "ece_10quant": 0.1321,
+          "brier": 0.0773,
+          "bss_vs_const_prev": -0.2312
+        },
+        {
+          "target_prior": 0.5,
+          "auroc": 0.814786,
+          "delta_auroc_vs_05": 0.0,
+          "spearman_vs_05": 1.0,
+          "ece_10quant": 0.4268,
+          "brier": 0.2433,
+          "bss_vs_const_prev": -2.8753
+        }
+      ]
+    },
+    "MANAFEST_3A": {
+      "n": 837,
+      "n_pos": 167,
+      "prevalence": 0.1995,
+      "models": {
+        "NetMHCpan-4.2_EL": {
+          "pooled_auroc": 0.5208,
+          "pooled_ci95": [
+            0.4811,
+            0.5645
+          ],
+          "auprc": 0.2071,
+          "wintra_auroc": 0.5126,
+          "wintra_ci95": [
+            0.4632,
+            0.5666
+          ],
+          "n_strata": 21,
+          "top20": 3,
+          "top20_ci95": [
+            0.0,
+            6.0
+          ],
+          "top50": 10
+        },
+        "PRIME-2.1": {
+          "pooled_auroc": 0.5223,
+          "pooled_ci95": [
+            0.4807,
+            0.5649
+          ],
+          "auprc": 0.2037,
+          "wintra_auroc": 0.4948,
+          "wintra_ci95": [
+            0.4434,
+            0.5516
+          ],
+          "n_strata": 21,
+          "top20": 3,
+          "top20_ci95": [
+            0.0,
+            7.0
+          ],
+          "top50": 7
+        },
+        "BigMHC-IM_SOTA": {
+          "pooled_auroc": 0.5202,
+          "pooled_ci95": [
+            0.4865,
+            0.555
+          ],
+          "auprc": 0.303,
+          "wintra_auroc": 0.4467,
+          "wintra_ci95": [
+            0.3931,
+            0.5015
+          ],
+          "n_strata": 21,
+          "top20": 14,
+          "top20_ci95": [
+            11.0,
+            17.0
+          ],
+          "top50": 22,
+          "ece_10bin": 0.1586,
+          "ece_10quant": 0.1606,
+          "brier": 0.1918,
+          "bss_vs_const_prev": -0.2007
+        },
+        "v7_2_CD8_FaseI": {
+          "pooled_auroc": 0.5193,
+          "pooled_ci95": [
+            0.481,
+            0.5611
+          ],
+          "auprc": 0.2002,
+          "wintra_auroc": 0.5223,
+          "wintra_ci95": [
+            0.4696,
+            0.5757
+          ],
+          "n_strata": 21,
+          "top20": 2,
+          "top20_ci95": [
+            0.0,
+            5.0
+          ],
+          "top50": 6,
+          "ece_10bin": 0.09,
+          "ece_10quant": 0.0875,
+          "brier": 0.1739,
+          "bss_vs_const_prev": -0.0887
+        },
+        "v7_2_1_CD8_Pruned11_Prior05": {
+          "pooled_auroc": 0.5308,
+          "pooled_ci95": [
+            0.4929,
+            0.571
+          ],
+          "auprc": 0.2056,
+          "wintra_auroc": 0.5187,
+          "wintra_ci95": [
+            0.4673,
+            0.5729
+          ],
+          "n_strata": 21,
+          "top20": 3,
+          "top20_ci95": [
+            0.0,
+            5.0
+          ],
+          "top50": 10,
+          "ece_10bin": 0.1543,
+          "ece_10quant": 0.1543,
+          "brier": 0.1832,
+          "bss_vs_const_prev": -0.1469
+        }
+      },
+      "paired": [
+        {
+          "model_a": "v7_2_1_CD8_Pruned11_Prior05",
+          "model_b": "BigMHC-IM_SOTA",
+          "delta_pooled": 0.0107,
+          "p_delong_pooled": 0.73222,
+          "p_boot_pooled": 0.581,
+          "delta_wintra": 0.072,
+          "delta_wintra_ci95": [
+            0.0086,
+            0.1417
+          ],
+          "p_boot_wintra": 0.03
+        },
+        {
+          "model_a": "v7_2_1_CD8_Pruned11_Prior05",
+          "model_b": "NetMHCpan-4.2_EL",
+          "delta_pooled": 0.01,
+          "p_delong_pooled": 0.47384,
+          "p_boot_pooled": 0.426,
+          "delta_wintra": 0.0061,
+          "delta_wintra_ci95": [
+            -0.0343,
+            0.0471
+          ],
+          "p_boot_wintra": 0.774
+        }
+      ],
+      "gene_clustered_vs_bigmhc": {
+        "n_clusters": 439,
+        "auroc_ci95": [
+          0.4815,
+          0.585
+        ],
+        "delta_ci95": [
+          -0.0571,
+          0.0786
+        ],
+        "p_cluster_boot": 0.76312
+      },
+      "caveat": "patient_id column stores 439 mutated gene symbols (not patients) with 160 nested 7-mer clusters; HLA-C positivity is 2.8% vs HLA-A/B 25-27% (allele-prior AUROC = 0.860). Report wHLA as primary."
+    },
+    "11A_cd8_novel_retrospective": {
+      "n": 149,
+      "n_pos": 77,
+      "prevalence": 0.5168,
+      "models": {
+        "NetMHCpan-4.2_EL": {
+          "pooled_auroc": 0.6448,
+          "pooled_ci95": [
+            0.583,
+            0.7101
+          ],
+          "auprc": 0.6278,
+          "wintra_auroc": 0.6485,
+          "wintra_ci95": [
+            0.5384,
+            0.7562
+          ],
+          "n_strata": 10
+        },
+        "NetMHCpan-4.2_BA": {
+          "pooled_auroc": 0.688,
+          "pooled_ci95": [
+            0.6311,
+            0.7422
+          ],
+          "auprc": 0.6609,
+          "wintra_auroc": 0.6875,
+          "wintra_ci95": [
+            0.5885,
+            0.7865
+          ],
+          "n_strata": 10
+        },
+        "BigMHC-IM_SOTA": {
+          "pooled_auroc": 0.6665,
+          "pooled_ci95": [
+            0.6127,
+            0.7197
+          ],
+          "auprc": 0.6534,
+          "wintra_auroc": 0.6472,
+          "wintra_ci95": [
+            0.5395,
+            0.7538
+          ],
+          "n_strata": 10,
+          "ece_10bin": 0.2349,
+          "ece_10quant": 0.2395,
+          "brier": 0.2925,
+          "bss_vs_const_prev": -0.1712
+        },
+        "v6_CD8_Full_GPU": {
+          "pooled_auroc": 0.6891,
+          "pooled_ci95": [
+            0.6279,
+            0.7504
+          ],
+          "auprc": 0.6559,
+          "wintra_auroc": 0.6995,
+          "wintra_ci95": [
+            0.5922,
+            0.8016
+          ],
+          "n_strata": 10,
+          "ece_10bin": 0.109,
+          "ece_10quant": 0.1994,
+          "brier": 0.25,
+          "bss_vs_const_prev": -0.001
+        },
+        "v7_2_CD8_FaseI": {
+          "pooled_auroc": 0.691,
+          "pooled_ci95": [
+            0.629,
+            0.7505
+          ],
+          "auprc": 0.6569,
+          "wintra_auroc": 0.6756,
+          "wintra_ci95": [
+            0.5735,
+            0.7714
+          ],
+          "n_strata": 10,
+          "ece_10bin": 0.1769,
+          "ece_10quant": 0.1832,
+          "brier": 0.2519,
+          "bss_vs_const_prev": -0.0088
+        },
+        "v7_2_1_CD8_Pruned11_Clean": {
+          "pooled_auroc": 0.7062,
+          "pooled_ci95": [
+            0.6465,
+            0.7661
+          ],
+          "auprc": 0.6678,
+          "wintra_auroc": 0.6999,
+          "wintra_ci95": [
+            0.5991,
+            0.7956
+          ],
+          "n_strata": 10,
+          "ece_10bin": 0.119,
+          "ece_10quant": 0.1532,
+          "brier": 0.2321,
+          "bss_vs_const_prev": 0.0707
+        }
+      },
+      "paired": [
+        {
+          "model_a": "v7_2_1_CD8_Pruned11_Clean",
+          "model_b": "NetMHCpan-4.2_EL",
+          "delta_pooled": 0.0614,
+          "p_delong_pooled": 0.00673,
+          "p_boot_pooled": 0.0,
+          "delta_wintra": 0.0514,
+          "delta_wintra_ci95": [
+            0.0051,
+            0.0947
+          ],
+          "p_boot_wintra": 0.029
+        },
+        {
+          "model_a": "v7_2_1_CD8_Pruned11_Clean",
+          "model_b": "NetMHCpan-4.2_BA",
+          "delta_pooled": 0.0182,
+          "p_delong_pooled": 0.43918,
+          "p_boot_pooled": 0.168,
+          "delta_wintra": 0.0124,
+          "delta_wintra_ci95": [
+            -0.0384,
+            0.0673
+          ],
+          "p_boot_wintra": 0.669
+        },
+        {
+          "model_a": "v7_2_1_CD8_Pruned11_Clean",
+          "model_b": "BigMHC-IM_SOTA",
+          "delta_pooled": 0.0397,
+          "p_delong_pooled": 0.28846,
+          "p_boot_pooled": 0.066,
+          "delta_wintra": 0.0527,
+          "delta_wintra_ci95": [
+            -0.0391,
+            0.1392
+          ],
+          "p_boot_wintra": 0.248
+        },
+        {
+          "model_a": "v7_2_1_CD8_Pruned11_Clean",
+          "model_b": "v6_CD8_Full_GPU",
+          "delta_pooled": 0.017,
+          "p_delong_pooled": 0.24155,
+          "p_boot_pooled": 0.052,
+          "delta_wintra": 0.0004,
+          "delta_wintra_ci95": [
+            -0.0472,
+            0.0508
+          ],
+          "p_boot_wintra": 0.987
+        }
+      ]
+    },
+    "12A_cd8_foreign": {
+      "n": 130,
+      "n_pos": 24,
+      "prevalence": 0.1846,
+      "models": {
+        "NetMHCpan-4.2_EL": {
+          "pooled_auroc": 0.5018,
+          "pooled_ci95": [
+            0.387,
+            0.6099
+          ],
+          "auprc": 0.1909,
+          "wintra_auroc": 0.4367,
+          "wintra_ci95": [
+            0.307,
+            0.574
+          ],
+          "n_strata": 3
+        },
+        "PRIME-2.1": {
+          "pooled_auroc": 0.5994,
+          "pooled_ci95": [
+            0.4748,
+            0.7162
+          ],
+          "auprc": 0.2449,
+          "wintra_auroc": 0.5962,
+          "wintra_ci95": [
+            0.4655,
+            0.732
+          ],
+          "n_strata": 3
+        },
+        "BigMHC-IM_SOTA": {
+          "pooled_auroc": 0.6215,
+          "pooled_ci95": [
+            0.5409,
+            0.7048
+          ],
+          "auprc": 0.2824,
+          "wintra_auroc": 0.4891,
+          "wintra_ci95": [
+            0.3591,
+            0.6246
+          ],
+          "n_strata": 3,
+          "ece_10bin": 0.096,
+          "ece_10quant": 0.1064,
+          "brier": 0.1612,
+          "bss_vs_const_prev": -0.0706
+        },
+        "v7_2_CD8_FaseI": {
+          "pooled_auroc": 0.5228,
+          "pooled_ci95": [
+            0.406,
+            0.6376
+          ],
+          "auprc": 0.2178,
+          "wintra_auroc": 0.5444,
+          "wintra_ci95": [
+            0.4094,
+            0.6768
+          ],
+          "n_strata": 3,
+          "ece_10bin": 0.1297,
+          "ece_10quant": 0.1414,
+          "brier": 0.1695,
+          "bss_vs_const_prev": -0.1259
+        },
+        "v7_2_1_CD8_Pruned11_Clean": {
+          "pooled_auroc": 0.5016,
+          "pooled_ci95": [
+            0.3821,
+            0.6175
+          ],
+          "auprc": 0.1934,
+          "wintra_auroc": 0.5341,
+          "wintra_ci95": [
+            0.4012,
+            0.6664
+          ],
+          "n_strata": 3,
+          "ece_10bin": 0.4125,
+          "ece_10quant": 0.4045,
+          "brier": 0.3164,
+          "bss_vs_const_prev": -1.1019
+        }
+      },
+      "paired": [
+        {
+          "model_a": "v7_2_1_CD8_Pruned11_Clean",
+          "model_b": "NetMHCpan-4.2_EL",
+          "delta_pooled": -0.0002,
+          "p_delong_pooled": 0.99704,
+          "p_boot_pooled": 0.99,
+          "delta_wintra": 0.0974,
+          "delta_wintra_ci95": [
+            -0.0389,
+            0.2336
+          ],
+          "p_boot_wintra": 0.152
+        },
+        {
+          "model_a": "v7_2_1_CD8_Pruned11_Clean",
+          "model_b": "PRIME-2.1",
+          "delta_pooled": -0.0979,
+          "p_delong_pooled": 0.12927,
+          "p_boot_pooled": 0.106,
+          "delta_wintra": -0.0621,
+          "delta_wintra_ci95": [
+            -0.2326,
+            0.0972
+          ],
+          "p_boot_wintra": 0.442
+        },
+        {
+          "model_a": "v7_2_1_CD8_Pruned11_Clean",
+          "model_b": "BigMHC-IM_SOTA",
+          "delta_pooled": -0.1199,
+          "p_delong_pooled": 0.08947,
+          "p_boot_pooled": 0.03,
+          "delta_wintra": 0.045,
+          "delta_wintra_ci95": [
+            -0.09,
+            0.1944
+          ],
+          "p_boot_wintra": 0.534
+        }
+      ]
+    },
+    "12D_cd8_cancer": {
+      "n": 179,
+      "n_pos": 68,
+      "prevalence": 0.3799,
+      "models": {
+        "NetMHCpan-4.2_EL": {
+          "pooled_auroc": 0.5136,
+          "pooled_ci95": [
+            0.442,
+            0.5892
+          ],
+          "auprc": 0.3892,
+          "wintra_auroc": 0.5004,
+          "wintra_ci95": [
+            0.409,
+            0.5954
+          ],
+          "n_strata": 5
+        },
+        "PRIME-2.1": {
+          "pooled_auroc": 0.5009,
+          "pooled_ci95": [
+            0.4265,
+            0.5747
+          ],
+          "auprc": 0.4138,
+          "wintra_auroc": 0.449,
+          "wintra_ci95": [
+            0.3566,
+            0.5404
+          ],
+          "n_strata": 5
+        },
+        "BigMHC-IM_SOTA": {
+          "pooled_auroc": 0.5802,
+          "pooled_ci95": [
+            0.5204,
+            0.6354
+          ],
+          "auprc": 0.4469,
+          "wintra_auroc": 0.5572,
+          "wintra_ci95": [
+            0.4571,
+            0.6497
+          ],
+          "n_strata": 5,
+          "ece_10bin": 0.187,
+          "ece_10quant": 0.1781,
+          "brier": 0.261,
+          "bss_vs_const_prev": -0.1079
+        },
+        "v7_2_CD8_FaseI": {
+          "pooled_auroc": 0.5066,
+          "pooled_ci95": [
+            0.4333,
+            0.5795
+          ],
+          "auprc": 0.3812,
+          "wintra_auroc": 0.526,
+          "wintra_ci95": [
+            0.4309,
+            0.6214
+          ],
+          "n_strata": 5,
+          "ece_10bin": 0.1458,
+          "ece_10quant": 0.1534,
+          "brier": 0.2628,
+          "bss_vs_const_prev": -0.1158
+        },
+        "v7_2_1_CD8_Pruned11_Clean": {
+          "pooled_auroc": 0.5205,
+          "pooled_ci95": [
+            0.4495,
+            0.5955
+          ],
+          "auprc": 0.3947,
+          "wintra_auroc": 0.5193,
+          "wintra_ci95": [
+            0.4233,
+            0.6173
+          ],
+          "n_strata": 5,
+          "ece_10bin": 0.3365,
+          "ece_10quant": 0.3365,
+          "brier": 0.3488,
+          "bss_vs_const_prev": -0.4805
+        }
+      },
+      "paired": [
+        {
+          "model_a": "v7_2_1_CD8_Pruned11_Clean",
+          "model_b": "NetMHCpan-4.2_EL",
+          "delta_pooled": 0.0069,
+          "p_delong_pooled": 0.7483,
+          "p_boot_pooled": 0.717,
+          "delta_wintra": 0.0189,
+          "delta_wintra_ci95": [
+            -0.036,
+            0.0711
+          ],
+          "p_boot_wintra": 0.485
+        },
+        {
+          "model_a": "v7_2_1_CD8_Pruned11_Clean",
+          "model_b": "PRIME-2.1",
+          "delta_pooled": 0.0197,
+          "p_delong_pooled": 0.57425,
+          "p_boot_pooled": 0.53,
+          "delta_wintra": 0.0703,
+          "delta_wintra_ci95": [
+            -0.0125,
+            0.1493
+          ],
+          "p_boot_wintra": 0.092
+        },
+        {
+          "model_a": "v7_2_1_CD8_Pruned11_Clean",
+          "model_b": "BigMHC-IM_SOTA",
+          "delta_pooled": -0.0596,
+          "p_delong_pooled": 0.27022,
+          "p_boot_pooled": 0.08,
+          "delta_wintra": -0.0379,
+          "delta_wintra_ci95": [
+            -0.143,
+            0.0663
+          ],
+          "p_boot_wintra": 0.5
+        }
+      ]
+    },
+    "13A_cd8_foreign_2024": {
+      "n": 209,
+      "n_pos": 53,
+      "prevalence": 0.2536,
+      "models": {
+        "NetMHCpan-4.2_EL": {
+          "pooled_auroc": 0.605,
+          "pooled_ci95": [
+            0.5216,
+            0.6874
+          ],
+          "auprc": 0.3372,
+          "wintra_auroc": 0.6043,
+          "wintra_ci95": [
+            0.5227,
+            0.688
+          ],
+          "n_strata": 7,
+          "top20": 7,
+          "top20_ci95": [
+            4.0,
+            12.0
+          ],
+          "top50": 20
+        },
+        "NetMHCpan-4.2_BA": {
+          "pooled_auroc": 0.6335,
+          "pooled_ci95": [
+            0.5496,
+            0.7106
+          ],
+          "auprc": 0.3463,
+          "wintra_auroc": 0.6271,
+          "wintra_ci95": [
+            0.5424,
+            0.7082
+          ],
+          "n_strata": 7,
+          "top20": 8,
+          "top20_ci95": [
+            3.0,
+            12.0
+          ],
+          "top50": 17
+        },
+        "BigMHC-EL_allele_z": {
+          "pooled_auroc": 0.613,
+          "pooled_ci95": [
+            0.5301,
+            0.6922
+          ],
+          "auprc": 0.3612,
+          "wintra_auroc": 0.6129,
+          "wintra_ci95": [
+            0.5273,
+            0.6954
+          ],
+          "n_strata": 7,
+          "top20": 10,
+          "top20_ci95": [
+            6.0,
+            14.0
+          ],
+          "top50": 19
+        },
+        "v3_CD8_FaseI": {
+          "pooled_auroc": 0.6401,
+          "pooled_ci95": [
+            0.5551,
+            0.7192
+          ],
+          "auprc": 0.433,
+          "wintra_auroc": 0.6338,
+          "wintra_ci95": [
+            0.5502,
+            0.7124
+          ],
+          "n_strata": 7,
+          "top20": 11,
+          "top20_ci95": [
+            7.0,
+            15.0
+          ],
+          "top50": 20,
+          "ece_10bin": 0.0938,
+          "ece_10quant": 0.1149,
+          "brier": 0.1918,
+          "bss_vs_const_prev": -0.0134
+        },
+        "v6_CD8_Full_GPU": {
+          "pooled_auroc": 0.6258,
+          "pooled_ci95": [
+            0.5429,
+            0.7061
+          ],
+          "auprc": 0.343,
+          "wintra_auroc": 0.6209,
+          "wintra_ci95": [
+            0.539,
+            0.7015
+          ],
+          "n_strata": 7,
+          "top20": 7,
+          "top20_ci95": [
+            3.0,
+            11.0
+          ],
+          "top50": 21,
+          "ece_10bin": 0.3488,
+          "ece_10quant": 0.3488,
+          "brier": 0.3075,
+          "bss_vs_const_prev": -0.6245
+        },
+        "v7_2_CD8_FaseI": {
+          "pooled_auroc": 0.643,
+          "pooled_ci95": [
+            0.5577,
+            0.7223
+          ],
+          "auprc": 0.3631,
+          "wintra_auroc": 0.6264,
+          "wintra_ci95": [
+            0.542,
+            0.7074
+          ],
+          "n_strata": 7,
+          "top20": 8,
+          "top20_ci95": [
+            4.0,
+            12.0
+          ],
+          "top50": 20,
+          "ece_10bin": 0.0756,
+          "ece_10quant": 0.0836,
+          "brier": 0.1846,
+          "bss_vs_const_prev": 0.0246
+        },
+        "PRIME-2.1": {
+          "pooled_auroc": 0.6404,
+          "pooled_ci95": [
+            0.5607,
+            0.7187
+          ],
+          "auprc": 0.3561,
+          "wintra_auroc": 0.6381,
+          "wintra_ci95": [
+            0.5562,
+            0.7177
+          ],
+          "n_strata": 7,
+          "top20": 6,
+          "top20_ci95": [
+            3.0,
+            11.0
+          ],
+          "top50": 20
+        },
+        "MixMHCpred-3.0": {
+          "pooled_auroc": 0.6266,
+          "pooled_ci95": [
+            0.5407,
+            0.708
+          ],
+          "auprc": 0.3844,
+          "wintra_auroc": 0.6194,
+          "wintra_ci95": [
+            0.533,
+            0.7042
+          ],
+          "n_strata": 7,
+          "top20": 8,
+          "top20_ci95": [
+            3.0,
+            12.0
+          ],
+          "top50": 18
+        },
+        "MHCflurry-2.3": {
+          "pooled_auroc": 0.6177,
+          "pooled_ci95": [
+            0.5302,
+            0.7032
+          ],
+          "auprc": 0.3875,
+          "wintra_auroc": 0.6129,
+          "wintra_ci95": [
+            0.5248,
+            0.6997
+          ],
+          "n_strata": 7,
+          "top20": 9,
+          "top20_ci95": [
+            5.0,
+            13.0
+          ],
+          "top50": 23
+        },
+        "BigMHC-IM_SOTA": {
+          "pooled_auroc": 0.6503,
+          "pooled_ci95": [
+            0.577,
+            0.7199
+          ],
+          "auprc": 0.3768,
+          "wintra_auroc": 0.6542,
+          "wintra_ci95": [
+            0.5732,
+            0.7301
+          ],
+          "n_strata": 7,
+          "top20": 10,
+          "top20_ci95": [
+            6.0,
+            13.0
+          ],
+          "top50": 21,
+          "ece_10bin": 0.1731,
+          "ece_10quant": 0.164,
+          "brier": 0.1998,
+          "bss_vs_const_prev": -0.0553
+        },
+        "IEDB_Calis": {
+          "pooled_auroc": 0.6652,
+          "pooled_ci95": [
+            0.5859,
+            0.7455
+          ],
+          "auprc": 0.3892,
+          "wintra_auroc": 0.6588,
+          "wintra_ci95": [
+            0.5733,
+            0.7462
+          ],
+          "n_strata": 7,
+          "top20": 8,
+          "top20_ci95": [
+            3.0,
+            12.0
+          ],
+          "top50": 20
+        },
+        "v7_2_1_CD8_Pruned11_Clean": {
+          "pooled_auroc": 0.638,
+          "pooled_ci95": [
+            0.5555,
+            0.7153
+          ],
+          "auprc": 0.3561,
+          "wintra_auroc": 0.611,
+          "wintra_ci95": [
+            0.5268,
+            0.6919
+          ],
+          "n_strata": 7,
+          "top20": 9,
+          "top20_ci95": [
+            4.0,
+            12.0
+          ],
+          "top50": 21,
+          "ece_10bin": 0.2676,
+          "ece_10quant": 0.2654,
+          "brier": 0.2596,
+          "bss_vs_const_prev": -0.3714
+        }
+      },
+      "paired": [
+        {
+          "model_a": "v7_2_1_CD8_Pruned11_Clean",
+          "model_b": "NetMHCpan-4.2_EL",
+          "delta_pooled": 0.033,
+          "p_delong_pooled": 0.10913,
+          "p_boot_pooled": 0.084,
+          "delta_wintra": 0.0067,
+          "delta_wintra_ci95": [
+            -0.0387,
+            0.0506
+          ],
+          "p_boot_wintra": 0.773
+        },
+        {
+          "model_a": "v7_2_1_CD8_Pruned11_Clean",
+          "model_b": "BigMHC-IM_SOTA",
+          "delta_pooled": -0.0123,
+          "p_delong_pooled": 0.73224,
+          "p_boot_pooled": 0.614,
+          "delta_wintra": -0.0432,
+          "delta_wintra_ci95": [
+            -0.0995,
+            0.0131
+          ],
+          "p_boot_wintra": 0.138
+        },
+        {
+          "model_a": "v7_2_1_CD8_Pruned11_Clean",
+          "model_b": "PRIME-2.1",
+          "delta_pooled": -0.0024,
+          "p_delong_pooled": 0.9291,
+          "p_boot_pooled": 0.897,
+          "delta_wintra": -0.0271,
+          "delta_wintra_ci95": [
+            -0.0824,
+            0.0264
+          ],
+          "p_boot_wintra": 0.32
+        },
+        {
+          "model_a": "v7_2_1_CD8_Pruned11_Clean",
+          "model_b": "MHCflurry-2.3",
+          "delta_pooled": 0.0203,
+          "p_delong_pooled": 0.28711,
+          "p_boot_pooled": 0.181,
+          "delta_wintra": -0.0019,
+          "delta_wintra_ci95": [
+            -0.0364,
+            0.0313
+          ],
+          "p_boot_wintra": 0.907
+        },
+        {
+          "model_a": "v7_2_1_CD8_Pruned11_Clean",
+          "model_b": "IEDB_Calis",
+          "delta_pooled": -0.0272,
+          "p_delong_pooled": 0.65081,
+          "p_boot_pooled": 0.633,
+          "delta_wintra": -0.0478,
+          "delta_wintra_ci95": [
+            -0.165,
+            0.0725
+          ],
+          "p_boot_wintra": 0.428
+        },
+        {
+          "model_a": "v7_2_CD8_FaseI",
+          "model_b": "NetMHCpan-4.2_EL",
+          "delta_pooled": 0.0379,
+          "p_delong_pooled": 0.07905,
+          "p_boot_pooled": 0.065,
+          "delta_wintra": 0.0221,
+          "delta_wintra_ci95": [
+            -0.0258,
+            0.071
+          ],
+          "p_boot_wintra": 0.376
+        }
+      ],
+      "hla_clustered_pruned11": {
+        "n_clusters": 7,
+        "auroc_ci95": [
+          0.4264,
+          0.7128
+        ]
+      },
+      "a0201_vs_non_a0201": {
+        "a0201_n": 133,
+        "a0201_v721_auroc": 0.6689,
+        "non_a0201_v721_auroc": 0.5714
+      },
+      "wintra_min2_sensitivity": {
+        "NetMHCpan-4.2_EL": 0.6008,
+        "NetMHCpan-4.2_BA": 0.6227,
+        "BigMHC-EL_allele_z": 0.6006,
+        "v3_CD8_FaseI": 0.6224,
+        "v6_CD8_Full_GPU": 0.6089,
+        "v7_2_CD8_FaseI": 0.6171,
+        "PRIME-2.1": 0.6293,
+        "MixMHCpred-3.0": 0.6074,
+        "MHCflurry-2.3": 0.6073,
+        "BigMHC-IM_SOTA": 0.6389,
+        "IEDB_Calis": 0.6619,
+        "v7_2_1_CD8_Pruned11_Clean": 0.601
+      }
+    },
+    "13D_cd8_cancer_cedar_2024_2025": {
+      "n": 66,
+      "n_pos": 35,
+      "prevalence": 0.5303,
+      "models": {
+        "NetMHCpan-4.2_EL": {
+          "pooled_auroc": 0.6447,
+          "pooled_ci95": [
+            0.517,
+            0.7654
+          ],
+          "auprc": 0.654,
+          "wintra_auroc": 0.6085,
+          "wintra_ci95": [
+            0.4649,
+            0.7374
+          ],
+          "n_strata": 6,
+          "top20": 13,
+          "top20_ci95": [
+            10.0,
+            16.0
+          ],
+          "top50": 30
+        },
+        "NetMHCpan-4.2_BA": {
+          "pooled_auroc": 0.6733,
+          "pooled_ci95": [
+            0.5613,
+            0.7687
+          ],
+          "auprc": 0.6941,
+          "wintra_auroc": 0.6476,
+          "wintra_ci95": [
+            0.5114,
+            0.7581
+          ],
+          "n_strata": 6,
+          "top20": 14,
+          "top20_ci95": [
+            11.0,
+            17.0
+          ],
+          "top50": 31
+        },
+        "BigMHC-EL_allele_z": {
+          "pooled_auroc": 0.6811,
+          "pooled_ci95": [
+            0.5908,
+            0.765
+          ],
+          "auprc": 0.7499,
+          "wintra_auroc": 0.5448,
+          "wintra_ci95": [
+            0.4213,
+            0.6632
+          ],
+          "n_strata": 6,
+          "top20": 14,
+          "top20_ci95": [
+            10.0,
+            18.0
+          ],
+          "top50": 30
+        },
+        "v3_CD8_FaseI": {
+          "pooled_auroc": 0.5935,
+          "pooled_ci95": [
+            0.4705,
+            0.7106
+          ],
+          "auprc": 0.6602,
+          "wintra_auroc": 0.5958,
+          "wintra_ci95": [
+            0.4661,
+            0.7213
+          ],
+          "n_strata": 6,
+          "top20": 13,
+          "top20_ci95": [
+            10.0,
+            16.0
+          ],
+          "top50": 28,
+          "ece_10bin": 0.4241,
+          "ece_10quant": 0.4241,
+          "brier": 0.4239,
+          "bss_vs_const_prev": -0.7017
+        },
+        "v6_CD8_Full_GPU": {
+          "pooled_auroc": 0.6811,
+          "pooled_ci95": [
+            0.5691,
+            0.782
+          ],
+          "auprc": 0.711,
+          "wintra_auroc": 0.6221,
+          "wintra_ci95": [
+            0.4959,
+            0.7318
+          ],
+          "n_strata": 6,
+          "top20": 14,
+          "top20_ci95": [
+            11.0,
+            17.0
+          ],
+          "top50": 28,
+          "ece_10bin": 0.4642,
+          "ece_10quant": 0.4642,
+          "brier": 0.4623,
+          "bss_vs_const_prev": -0.856
+        },
+        "v7_2_CD8_FaseI": {
+          "pooled_auroc": 0.6166,
+          "pooled_ci95": [
+            0.493,
+            0.7309
+          ],
+          "auprc": 0.6738,
+          "wintra_auroc": 0.5777,
+          "wintra_ci95": [
+            0.4449,
+            0.7014
+          ],
+          "n_strata": 6,
+          "top20": 14,
+          "top20_ci95": [
+            10.0,
+            16.0
+          ],
+          "top50": 28,
+          "ece_10bin": 0.1737,
+          "ece_10quant": 0.1737,
+          "brier": 0.2693,
+          "bss_vs_const_prev": -0.0814
+        },
+        "PRIME-2.1": {
+          "pooled_auroc": 0.6359,
+          "pooled_ci95": [
+            0.5253,
+            0.7291
+          ],
+          "auprc": 0.7012,
+          "wintra_auroc": 0.6283,
+          "wintra_ci95": [
+            0.4803,
+            0.7633
+          ],
+          "n_strata": 6,
+          "top20": 13,
+          "top20_ci95": [
+            10.0,
+            17.0
+          ],
+          "top50": 31
+        },
+        "MixMHCpred-3.0": {
+          "pooled_auroc": 0.6516,
+          "pooled_ci95": [
+            0.5401,
+            0.7539
+          ],
+          "auprc": 0.6782,
+          "wintra_auroc": 0.6372,
+          "wintra_ci95": [
+            0.5074,
+            0.7496
+          ],
+          "n_strata": 6,
+          "top20": 14,
+          "top20_ci95": [
+            12.0,
+            17.0
+          ],
+          "top50": 29
+        },
+        "MHCflurry-2.3": {
+          "pooled_auroc": 0.7106,
+          "pooled_ci95": [
+            0.5935,
+            0.812
+          ],
+          "auprc": 0.7497,
+          "wintra_auroc": 0.6676,
+          "wintra_ci95": [
+            0.5321,
+            0.7834
+          ],
+          "n_strata": 6,
+          "top20": 14,
+          "top20_ci95": [
+            11.0,
+            17.0
+          ],
+          "top50": 31
+        },
+        "BigMHC-IM_SOTA": {
+          "pooled_auroc": 0.6977,
+          "pooled_ci95": [
+            0.5899,
+            0.7908
+          ],
+          "auprc": 0.7461,
+          "wintra_auroc": 0.6812,
+          "wintra_ci95": [
+            0.5466,
+            0.8084
+          ],
+          "n_strata": 6,
+          "top20": 14,
+          "top20_ci95": [
+            10.0,
+            17.0
+          ],
+          "top50": 30,
+          "ece_10bin": 0.2564,
+          "ece_10quant": 0.272,
+          "brier": 0.2821,
+          "bss_vs_const_prev": -0.1324
+        },
+        "IEDB_Calis": {
+          "pooled_auroc": 0.4829,
+          "pooled_ci95": [
+            0.3585,
+            0.6147
+          ],
+          "auprc": 0.5698,
+          "wintra_auroc": 0.5099,
+          "wintra_ci95": [
+            0.3697,
+            0.6479
+          ],
+          "n_strata": 6,
+          "top20": 10,
+          "top20_ci95": [
+            7.0,
+            14.0
+          ],
+          "top50": 26
+        },
+        "v7_2_1_CD8_Pruned11_Prior05": {
+          "pooled_auroc": 0.6194,
+          "pooled_ci95": [
+            0.4931,
+            0.7327
+          ],
+          "auprc": 0.6709,
+          "wintra_auroc": 0.566,
+          "wintra_ci95": [
+            0.4384,
+            0.6826
+          ],
+          "n_strata": 6,
+          "top20": 14,
+          "top20_ci95": [
+            11.0,
+            17.0
+          ],
+          "top50": 28,
+          "ece_10bin": 0.4761,
+          "ece_10quant": 0.4761,
+          "brier": 0.4743,
+          "bss_vs_const_prev": -0.9042
+        },
+        "v7_2_1_CD8_Pruned11_Bal": {
+          "pooled_auroc": 0.6194,
+          "pooled_ci95": [
+            0.4931,
+            0.7327
+          ],
+          "auprc": 0.6709,
+          "wintra_auroc": 0.566,
+          "wintra_ci95": [
+            0.4384,
+            0.6826
+          ],
+          "n_strata": 6,
+          "top20": 14,
+          "top20_ci95": [
+            11.0,
+            17.0
+          ],
+          "top50": 28,
+          "ece_10bin": 0.0904,
+          "ece_10quant": 0.1758,
+          "brier": 0.2501,
+          "bss_vs_const_prev": -0.004
+        }
+      },
+      "paired": [
+        {
+          "model_a": "v7_2_1_CD8_Pruned11_Prior05",
+          "model_b": "NetMHCpan-4.2_EL",
+          "delta_pooled": -0.0253,
+          "p_delong_pooled": 0.57774,
+          "p_boot_pooled": 0.553,
+          "delta_wintra": -0.0425,
+          "delta_wintra_ci95": [
+            -0.175,
+            0.0803
+          ],
+          "p_boot_wintra": 0.507
+        },
+        {
+          "model_a": "v7_2_1_CD8_Pruned11_Prior05",
+          "model_b": "BigMHC-IM_SOTA",
+          "delta_pooled": -0.0783,
+          "p_delong_pooled": 0.24849,
+          "p_boot_pooled": 0.111,
+          "delta_wintra": -0.1152,
+          "delta_wintra_ci95": [
+            -0.241,
+            0.0036
+          ],
+          "p_boot_wintra": 0.059
+        },
+        {
+          "model_a": "v7_2_1_CD8_Pruned11_Prior05",
+          "model_b": "MHCflurry-2.3",
+          "delta_pooled": -0.0912,
+          "p_delong_pooled": 0.08655,
+          "p_boot_pooled": 0.041,
+          "delta_wintra": -0.1016,
+          "delta_wintra_ci95": [
+            -0.2057,
+            -0.0019
+          ],
+          "p_boot_wintra": 0.046
+        },
+        {
+          "model_a": "v7_2_1_CD8_Pruned11_Prior05",
+          "model_b": "PRIME-2.1",
+          "delta_pooled": -0.0166,
+          "p_delong_pooled": 0.81367,
+          "p_boot_pooled": 0.795,
+          "delta_wintra": -0.0623,
+          "delta_wintra_ci95": [
+            -0.2388,
+            0.1097
+          ],
+          "p_boot_wintra": 0.503
+        },
+        {
+          "model_a": "v7_2_1_CD8_Pruned11_Prior05",
+          "model_b": "v6_CD8_Full_GPU",
+          "delta_pooled": -0.0618,
+          "p_delong_pooled": 0.09498,
+          "p_boot_pooled": 0.039,
+          "delta_wintra": -0.0561,
+          "delta_wintra_ci95": [
+            -0.12,
+            0.0074
+          ],
+          "p_boot_wintra": 0.088
+        }
+      ],
+      "b2_verified_prior05_eq_bal": {
+        "delta_auroc": 0.0,
+        "spearman": 1.0
+      },
+      "stratum_clustered_pruned11": {
+        "n_clusters": 6,
+        "auroc_ci95": [
+          0.4349,
+          0.7863
+        ]
+      },
+      "wintra_min2_sensitivity": {
+        "NetMHCpan-4.2_EL": 0.6521,
+        "NetMHCpan-4.2_BA": 0.6581,
+        "BigMHC-EL_allele_z": 0.5839,
+        "v3_CD8_FaseI": 0.6026,
+        "v6_CD8_Full_GPU": 0.6308,
+        "v7_2_CD8_FaseI": 0.5833,
+        "PRIME-2.1": 0.6375,
+        "MixMHCpred-3.0": 0.647,
+        "MHCflurry-2.3": 0.6797,
+        "BigMHC-IM_SOTA": 0.6584,
+        "IEDB_Calis": 0.5106,
+        "v7_2_1_CD8_Pruned11_Prior05": 0.5707,
+        "v7_2_1_CD8_Pruned11_Bal": 0.5707
+      },
+      "loso_3studies_ranges": {
+        "v7_2_1_CD8_Pruned11_Prior05": [
+          0.5871,
+          0.6528
+        ],
+        "BigMHC-IM_SOTA": [
+          0.5833,
+          0.7471
+        ],
+        "MHCflurry-2.3": [
+          0.6111,
+          0.73
+        ]
+      }
+    },
+    "11C_cd4_pbmc_retrospective": {
+      "n": 569,
+      "n_pos": 199,
+      "prevalence": 0.3497,
+      "models": {
+        "Pan24_EL": {
+          "pooled_auroc": 0.5671,
+          "pooled_ci95": [
+            0.5275,
+            0.6063
+          ],
+          "auprc": 0.4174,
+          "wintra_auroc": 0.6168,
+          "wintra_ci95": [
+            0.558,
+            0.677
+          ],
+          "n_strata": 13
+        },
+        "Pan24_BA": {
+          "pooled_auroc": 0.5118,
+          "pooled_ci95": [
+            0.474,
+            0.5505
+          ],
+          "auprc": 0.366,
+          "wintra_auroc": 0.573,
+          "wintra_ci95": [
+            0.5142,
+            0.633
+          ],
+          "n_strata": 13
+        },
+        "Pan24_Joint_50_50": {
+          "pooled_auroc": 0.5416,
+          "pooled_ci95": [
+            0.5047,
+            0.5803
+          ],
+          "auprc": 0.3894,
+          "wintra_auroc": 0.611,
+          "wintra_ci95": [
+            0.5535,
+            0.6678
+          ],
+          "n_strata": 13
+        },
+        "v6_CD4_Prom_Full_Buggy": {
+          "pooled_auroc": 0.5247,
+          "pooled_ci95": [
+            0.4855,
+            0.5662
+          ],
+          "auprc": 0.3762,
+          "wintra_auroc": 0.5869,
+          "wintra_ci95": [
+            0.5295,
+            0.6455
+          ],
+          "n_strata": 13,
+          "ece_10bin": 0.2348,
+          "ece_10quant": 0.2282,
+          "brier": 0.2949,
+          "bss_vs_const_prev": -0.2969
+        },
+        "v7_2_1_CD4_PBMC_Raw": {
+          "pooled_auroc": 0.5375,
+          "pooled_ci95": [
+            0.5,
+            0.5744
+          ],
+          "auprc": 0.3868,
+          "wintra_auroc": 0.6073,
+          "wintra_ci95": [
+            0.5511,
+            0.6632
+          ],
+          "n_strata": 13,
+          "ece_10bin": 0.079,
+          "ece_10quant": 0.0953,
+          "brier": 0.2386,
+          "bss_vs_const_prev": -0.0492
+        },
+        "v7_2_1_CD4_PBMC_Cal_Pure": {
+          "pooled_auroc": 0.5366,
+          "pooled_ci95": [
+            0.4996,
+            0.5739
+          ],
+          "auprc": 0.3865,
+          "wintra_auroc": 0.6113,
+          "wintra_ci95": [
+            0.5565,
+            0.6665
+          ],
+          "n_strata": 13,
+          "ece_10bin": 0.1835,
+          "ece_10quant": 0.1873,
+          "brier": 0.2691,
+          "bss_vs_const_prev": -0.1832
+        },
+        "v7_2_1_CD4_PBMC_Cal_Guarded": {
+          "pooled_auroc": 0.5287,
+          "pooled_ci95": [
+            0.4888,
+            0.5694
+          ],
+          "auprc": 0.3805,
+          "wintra_auroc": 0.6048,
+          "wintra_ci95": [
+            0.5487,
+            0.6605
+          ],
+          "n_strata": 13,
+          "ece_10bin": 0.1927,
+          "ece_10quant": 0.1953,
+          "brier": 0.2745,
+          "bss_vs_const_prev": -0.2069
+        }
+      },
+      "paired": [
+        {
+          "model_a": "v7_2_1_CD4_PBMC_Raw",
+          "model_b": "v6_CD4_Prom_Full_Buggy",
+          "delta_pooled": 0.0128,
+          "p_delong_pooled": 0.27146,
+          "p_boot_pooled": 0.239,
+          "delta_wintra": 0.0204,
+          "delta_wintra_ci95": [
+            -0.0088,
+            0.0489
+          ],
+          "p_boot_wintra": 0.18
+        },
+        {
+          "model_a": "v7_2_1_CD4_PBMC_Cal_Pure",
+          "model_b": "v6_CD4_Prom_Full_Buggy",
+          "delta_pooled": 0.0119,
+          "p_delong_pooled": 0.316,
+          "p_boot_pooled": 0.288,
+          "delta_wintra": 0.0244,
+          "delta_wintra_ci95": [
+            -0.0061,
+            0.0544
+          ],
+          "p_boot_wintra": 0.125
+        },
+        {
+          "model_a": "v7_2_1_CD4_PBMC_Raw",
+          "model_b": "Pan24_EL",
+          "delta_pooled": -0.0296,
+          "p_delong_pooled": 0.01733,
+          "p_boot_pooled": 0.003,
+          "delta_wintra": -0.0095,
+          "delta_wintra_ci95": [
+            -0.0474,
+            0.029
+          ],
+          "p_boot_wintra": 0.662
+        }
+      ],
+      "n_treg_vetoed": 30
+    },
+    "12C_cd4_pbmc_all": {
+      "n": 759,
+      "n_pos": 418,
+      "prevalence": 0.5507,
+      "models": {
+        "MixMHC2pred_7DR": {
+          "pooled_auroc": 0.4462,
+          "pooled_ci95": [
+            0.4165,
+            0.4766
+          ],
+          "auprc": 0.5112,
+          "wintra_auroc": 0.5623,
+          "wintra_ci95": [
+            0.513,
+            0.6103
+          ],
+          "n_strata": 20
+        },
+        "Pan24_EL": {
+          "pooled_auroc": 0.4793,
+          "pooled_ci95": [
+            0.4443,
+            0.5134
+          ],
+          "auprc": 0.5419,
+          "wintra_auroc": 0.5003,
+          "wintra_ci95": [
+            0.4446,
+            0.5529
+          ],
+          "n_strata": 20
+        },
+        "Pan24_BA": {
+          "pooled_auroc": 0.4609,
+          "pooled_ci95": [
+            0.4274,
+            0.4949
+          ],
+          "auprc": 0.5155,
+          "wintra_auroc": 0.4981,
+          "wintra_ci95": [
+            0.4471,
+            0.5483
+          ],
+          "n_strata": 20
+        },
+        "Pan24_Joint_50_50": {
+          "pooled_auroc": 0.468,
+          "pooled_ci95": [
+            0.4343,
+            0.5006
+          ],
+          "auprc": 0.5226,
+          "wintra_auroc": 0.4983,
+          "wintra_ci95": [
+            0.4447,
+            0.5516
+          ],
+          "n_strata": 20
+        },
+        "v7_2_1_CD4_PBMC_Raw": {
+          "pooled_auroc": 0.4728,
+          "pooled_ci95": [
+            0.4388,
+            0.5069
+          ],
+          "auprc": 0.5254,
+          "wintra_auroc": 0.4938,
+          "wintra_ci95": [
+            0.4394,
+            0.5468
+          ],
+          "n_strata": 20,
+          "ece_10bin": 0.2848,
+          "ece_10quant": 0.2831,
+          "brier": 0.3428,
+          "bss_vs_const_prev": -0.3856
+        },
+        "v7_2_1_CD4_PBMC_Cal_Pure": {
+          "pooled_auroc": 0.4678,
+          "pooled_ci95": [
+            0.4332,
+            0.5015
+          ],
+          "auprc": 0.5236,
+          "wintra_auroc": 0.4934,
+          "wintra_ci95": [
+            0.4388,
+            0.5473
+          ],
+          "n_strata": 20,
+          "ece_10bin": 0.114,
+          "ece_10quant": 0.1215,
+          "brier": 0.2683,
+          "bss_vs_const_prev": -0.0844
+        },
+        "v7_2_1_CD4_PBMC_Cal_Guarded": {
+          "pooled_auroc": 0.4773,
+          "pooled_ci95": [
+            0.4409,
+            0.5128
+          ],
+          "auprc": 0.528,
+          "wintra_auroc": 0.4884,
+          "wintra_ci95": [
+            0.4333,
+            0.5429
+          ],
+          "n_strata": 20,
+          "ece_10bin": 0.1243,
+          "ece_10quant": 0.13,
+          "brier": 0.2743,
+          "bss_vs_const_prev": -0.1085
+        }
+      },
+      "paired": [
+        {
+          "model_a": "v7_2_1_CD4_PBMC_Raw",
+          "model_b": "MixMHC2pred_7DR",
+          "delta_pooled": 0.0266,
+          "p_delong_pooled": 0.20403,
+          "p_boot_pooled": 0.127,
+          "delta_wintra": -0.0685,
+          "delta_wintra_ci95": [
+            -0.1185,
+            -0.0181
+          ],
+          "p_boot_wintra": 0.007
+        },
+        {
+          "model_a": "v7_2_1_CD4_PBMC_Raw",
+          "model_b": "Pan24_EL",
+          "delta_pooled": -0.0065,
+          "p_delong_pooled": 0.59273,
+          "p_boot_pooled": 0.521,
+          "delta_wintra": -0.0065,
+          "delta_wintra_ci95": [
+            -0.0358,
+            0.0211
+          ],
+          "p_boot_wintra": 0.65
+        }
+      ]
+    },
+    "12C_cd4_pbmc_15mer": {
+      "n": 316,
+      "n_pos": 137,
+      "prevalence": 0.4335,
+      "models": {
+        "MixMHC2pred_7DR": {
+          "pooled_auroc": 0.4886,
+          "pooled_ci95": [
+            0.4322,
+            0.5433
+          ],
+          "auprc": 0.4488,
+          "wintra_auroc": 0.503,
+          "wintra_ci95": [
+            0.4147,
+            0.595
+          ],
+          "n_strata": 10
+        },
+        "Pan24_EL": {
+          "pooled_auroc": 0.5335,
+          "pooled_ci95": [
+            0.4816,
+            0.583
+          ],
+          "auprc": 0.4839,
+          "wintra_auroc": 0.5711,
+          "wintra_ci95": [
+            0.4771,
+            0.663
+          ],
+          "n_strata": 10
+        },
+        "Pan24_BA": {
+          "pooled_auroc": 0.4999,
+          "pooled_ci95": [
+            0.4455,
+            0.5532
+          ],
+          "auprc": 0.4148,
+          "wintra_auroc": 0.5742,
+          "wintra_ci95": [
+            0.4949,
+            0.6551
+          ],
+          "n_strata": 10
+        },
+        "Pan24_Joint_50_50": {
+          "pooled_auroc": 0.5182,
+          "pooled_ci95": [
+            0.4662,
+            0.5706
+          ],
+          "auprc": 0.4448,
+          "wintra_auroc": 0.5902,
+          "wintra_ci95": [
+            0.4991,
+            0.6783
+          ],
+          "n_strata": 10
+        },
+        "v7_2_1_CD4_PBMC_Raw": {
+          "pooled_auroc": 0.5297,
+          "pooled_ci95": [
+            0.4756,
+            0.5821
+          ],
+          "auprc": 0.4515,
+          "wintra_auroc": 0.5854,
+          "wintra_ci95": [
+            0.4915,
+            0.6752
+          ],
+          "n_strata": 10,
+          "ece_10bin": 0.145,
+          "ece_10quant": 0.1715,
+          "brier": 0.2722,
+          "bss_vs_const_prev": -0.1084
+        },
+        "v7_2_1_CD4_PBMC_Cal_Pure": {
+          "pooled_auroc": 0.5222,
+          "pooled_ci95": [
+            0.469,
+            0.5747
+          ],
+          "auprc": 0.4488,
+          "wintra_auroc": 0.5812,
+          "wintra_ci95": [
+            0.4889,
+            0.6724
+          ],
+          "n_strata": 10,
+          "ece_10bin": 0.1077,
+          "ece_10quant": 0.1159,
+          "brier": 0.2648,
+          "bss_vs_const_prev": -0.0783
+        },
+        "v7_2_1_CD4_PBMC_Cal_Guarded": {
+          "pooled_auroc": 0.5334,
+          "pooled_ci95": [
+            0.4752,
+            0.5879
+          ],
+          "auprc": 0.4549,
+          "wintra_auroc": 0.5778,
+          "wintra_ci95": [
+            0.4855,
+            0.6689
+          ],
+          "n_strata": 10,
+          "ece_10bin": 0.1066,
+          "ece_10quant": 0.1331,
+          "brier": 0.2638,
+          "bss_vs_const_prev": -0.0742
+        }
+      },
+      "paired": [
+        {
+          "model_a": "v7_2_1_CD4_PBMC_Raw",
+          "model_b": "MixMHC2pred_7DR",
+          "delta_pooled": 0.0411,
+          "p_delong_pooled": 0.13084,
+          "p_boot_pooled": 0.132,
+          "delta_wintra": 0.0824,
+          "delta_wintra_ci95": [
+            -0.0037,
+            0.1647
+          ],
+          "p_boot_wintra": 0.059
+        }
+      ]
+    },
+    "13C_cd4_pbmc_15mer_2024": {
+      "n": 1111,
+      "n_pos": 111,
+      "prevalence": 0.0999,
+      "models": {
+        "MixMHC2pred_7DR": {
+          "pooled_auroc": 0.5684,
+          "pooled_ci95": [
+            0.5126,
+            0.6266
+          ],
+          "auprc": 0.1236,
+          "wintra_auroc": 0.5684,
+          "wintra_ci95": [
+            0.5126,
+            0.6266
+          ],
+          "n_strata": 1,
+          "top20": 3,
+          "top20_ci95": [
+            0.0,
+            6.0
+          ],
+          "top50": 7
+        },
+        "IEDB_7Allele": {
+          "pooled_auroc": 0.4788,
+          "pooled_ci95": [
+            0.4192,
+            0.5374
+          ],
+          "auprc": 0.1075,
+          "wintra_auroc": 0.4788,
+          "wintra_ci95": [
+            0.4192,
+            0.5374
+          ],
+          "n_strata": 1,
+          "top20": 2,
+          "top20_ci95": [
+            0.0,
+            5.0
+          ],
+          "top50": 3
+        },
+        "Pan24_EL": {
+          "pooled_auroc": 0.4599,
+          "pooled_ci95": [
+            0.4043,
+            0.5165
+          ],
+          "auprc": 0.0994,
+          "wintra_auroc": 0.4599,
+          "wintra_ci95": [
+            0.4043,
+            0.5165
+          ],
+          "n_strata": 1,
+          "top20": 2,
+          "top20_ci95": [
+            0.0,
+            5.0
+          ],
+          "top50": 3
+        },
+        "Pan24_BA": {
+          "pooled_auroc": 0.4634,
+          "pooled_ci95": [
+            0.4047,
+            0.5221
+          ],
+          "auprc": 0.0976,
+          "wintra_auroc": 0.4634,
+          "wintra_ci95": [
+            0.4047,
+            0.5221
+          ],
+          "n_strata": 1,
+          "top20": 3,
+          "top20_ci95": [
+            0.0,
+            6.0
+          ],
+          "top50": 7
+        },
+        "Pan24_Joint_50_50": {
+          "pooled_auroc": 0.459,
+          "pooled_ci95": [
+            0.4028,
+            0.5148
+          ],
+          "auprc": 0.0917,
+          "wintra_auroc": 0.459,
+          "wintra_ci95": [
+            0.4028,
+            0.5148
+          ],
+          "n_strata": 1,
+          "top20": 1,
+          "top20_ci95": [
+            0.0,
+            4.0
+          ],
+          "top50": 3
+        },
+        "v6_CD4_DummyAllele_Old": {
+          "pooled_auroc": 0.5034,
+          "pooled_ci95": [
+            0.4472,
+            0.5616
+          ],
+          "auprc": 0.101,
+          "wintra_auroc": 0.5034,
+          "wintra_ci95": [
+            0.4472,
+            0.5616
+          ],
+          "n_strata": 1,
+          "top20": 1,
+          "top20_ci95": [
+            0.0,
+            4.0
+          ],
+          "top50": 4,
+          "ece_10bin": 0.4815,
+          "ece_10quant": 0.4815,
+          "brier": 0.3468,
+          "bss_vs_const_prev": -2.856
+        },
+        "v7_2_1_CD4_PBMC_Raw": {
+          "pooled_auroc": 0.4658,
+          "pooled_ci95": [
+            0.4091,
+            0.5205
+          ],
+          "auprc": 0.0933,
+          "wintra_auroc": 0.4658,
+          "wintra_ci95": [
+            0.4091,
+            0.5205
+          ],
+          "n_strata": 1,
+          "top20": 1,
+          "top20_ci95": [
+            0.0,
+            4.0
+          ],
+          "top50": 4,
+          "ece_10bin": 0.2102,
+          "ece_10quant": 0.2102,
+          "brier": 0.1458,
+          "bss_vs_const_prev": -0.6208
+        },
+        "v7_2_1_CD4_PBMC_Cal_Pure_Bal": {
+          "pooled_auroc": 0.4619,
+          "pooled_ci95": [
+            0.4048,
+            0.5172
+          ],
+          "auprc": 0.0927,
+          "wintra_auroc": 0.4619,
+          "wintra_ci95": [
+            0.4048,
+            0.5172
+          ],
+          "n_strata": 1,
+          "top20": 1,
+          "top20_ci95": [
+            0.0,
+            4.0
+          ],
+          "top50": 4,
+          "ece_10bin": 0.4513,
+          "ece_10quant": 0.4513,
+          "brier": 0.3071,
+          "bss_vs_const_prev": -2.4155
+        },
+        "v7_2_1_CD4_PBMC_Cal_Guarded_Bal": {
+          "pooled_auroc": 0.4792,
+          "pooled_ci95": [
+            0.4253,
+            0.5337
+          ],
+          "auprc": 0.0955,
+          "wintra_auroc": 0.4792,
+          "wintra_ci95": [
+            0.4253,
+            0.5337
+          ],
+          "n_strata": 1,
+          "top20": 1,
+          "top20_ci95": [
+            0.0,
+            4.0
+          ],
+          "top50": 4,
+          "ece_10bin": 0.4317,
+          "ece_10quant": 0.4304,
+          "brier": 0.2955,
+          "bss_vs_const_prev": -2.2864
+        },
+        "v7_2_1_CD4_PBMC_Clinical20": {
+          "pooled_auroc": 0.4619,
+          "pooled_ci95": [
+            0.4048,
+            0.5172
+          ],
+          "auprc": 0.0927,
+          "wintra_auroc": 0.4619,
+          "wintra_ci95": [
+            0.4048,
+            0.5172
+          ],
+          "n_strata": 1,
+          "top20": 1,
+          "top20_ci95": [
+            0.0,
+            4.0
+          ],
+          "top50": 4,
+          "ece_10bin": 0.1191,
+          "ece_10quant": 0.1211,
+          "brier": 0.1084,
+          "bss_vs_const_prev": -0.2049
+        }
+      },
+      "paired": [
+        {
+          "model_a": "v7_2_1_CD4_PBMC_Raw",
+          "model_b": "MixMHC2pred_7DR",
+          "delta_pooled": -0.1026,
+          "p_delong_pooled": 0.00107,
+          "p_boot_pooled": 0.001,
+          "delta_wintra": -0.1026,
+          "delta_wintra_ci95": [
+            -0.1661,
+            -0.0426
+          ],
+          "p_boot_wintra": 0.001
+        },
+        {
+          "model_a": "v7_2_1_CD4_PBMC_Raw",
+          "model_b": "IEDB_7Allele",
+          "delta_pooled": -0.013,
+          "p_delong_pooled": 0.47395,
+          "p_boot_pooled": 0.467,
+          "delta_wintra": -0.013,
+          "delta_wintra_ci95": [
+            -0.0485,
+            0.0231
+          ],
+          "p_boot_wintra": 0.467
+        },
+        {
+          "model_a": "v7_2_1_CD4_PBMC_Raw",
+          "model_b": "Pan24_Joint_50_50",
+          "delta_pooled": 0.0068,
+          "p_delong_pooled": 0.07622,
+          "p_boot_pooled": 0.075,
+          "delta_wintra": 0.0068,
+          "delta_wintra_ci95": [
+            -0.0007,
+            0.0145
+          ],
+          "p_boot_wintra": 0.075
+        },
+        {
+          "model_a": "v7_2_1_CD4_PBMC_Raw",
+          "model_b": "v6_CD4_DummyAllele_Old",
+          "delta_pooled": -0.0375,
+          "p_delong_pooled": 0.02026,
+          "p_boot_pooled": 0.022,
+          "delta_wintra": -0.0376,
+          "delta_wintra_ci95": [
+            -0.0689,
+            -0.0048
+          ],
+          "p_boot_wintra": 0.022
+        },
+        {
+          "model_a": "Pan24_Joint_50_50",
+          "model_b": "MixMHC2pred_7DR",
+          "delta_pooled": -0.1094,
+          "p_delong_pooled": 0.00041,
+          "p_boot_pooled": 0.001,
+          "delta_wintra": -0.1094,
+          "delta_wintra_ci95": [
+            -0.1726,
+            -0.0497
+          ],
+          "p_boot_wintra": 0.001
+        }
+      ],
+      "n_treg_vetoed": 75,
+      "b2_pure_cal_spearman_vs_raw": 0.987231,
+      "seq_cluster_vs_mixmhc2pred": {
+        "n_clusters": 1067,
+        "auroc_ci95": [
+          0.4023,
+          0.5331
+        ],
+        "delta_ci95": [
+          -0.1712,
+          -0.0371
+        ],
+        "p_cluster_boot": 0.0045
+      },
+      "protein_cluster_vs_mixmhc2pred": {
+        "n_clusters": 826,
+        "auroc_ci95": [
+          0.3991,
+          0.5243
+        ],
+        "delta_ci95": [
+          -0.1646,
+          -0.0326
+        ],
+        "p_cluster_boot": 0.0065
+      }
+    },
+    "11B_pmid22966084_clean_n60": {
+      "n": 60,
+      "n_pos": 5,
+      "prevalence": 0.0833,
+      "models": {
+        "NetMHCIIpan-4.3_EL": {
+          "pooled_auroc": 0.7964,
+          "pooled_ci95": [
+            0.5999,
+            0.9636
+          ],
+          "auprc": 0.5115,
+          "wintra_auroc": 0.7964,
+          "wintra_ci95": [
+            0.5999,
+            0.9636
+          ],
+          "n_strata": 1
+        },
+        "NetMHCIIpan-4.3_BA": {
+          "pooled_auroc": 0.9491,
+          "pooled_ci95": [
+            0.8473,
+            1.0
+          ],
+          "auprc": 0.8156,
+          "wintra_auroc": 0.9491,
+          "wintra_ci95": [
+            0.8473,
+            1.0
+          ],
+          "n_strata": 1
+        },
+        "v6_CD4_Full_Hybrid": {
+          "pooled_auroc": 0.7818,
+          "pooled_ci95": [
+            0.5564,
+            0.9601
+          ],
+          "auprc": 0.4504,
+          "wintra_auroc": 0.7818,
+          "wintra_ci95": [
+            0.5564,
+            0.9601
+          ],
+          "n_strata": 1,
+          "ece_10bin": 0.372,
+          "ece_10quant": 0.372,
+          "brier": 0.2096,
+          "bss_vs_const_prev": -1.7435
+        },
+        "v7_2_CD4_FaseI_Platt": {
+          "pooled_auroc": 0.9127,
+          "pooled_ci95": [
+            0.7564,
+            1.0
+          ],
+          "auprc": 0.7043,
+          "wintra_auroc": 0.9127,
+          "wintra_ci95": [
+            0.7564,
+            1.0
+          ],
+          "n_strata": 1,
+          "ece_10bin": 0.3262,
+          "ece_10quant": 0.3033,
+          "brier": 0.1507,
+          "bss_vs_const_prev": -0.973
+        },
+        "v7_2_CD4_SingleAnchor_Pruned13": {
+          "pooled_auroc": 0.8909,
+          "pooled_ci95": [
+            0.7164,
+            0.9964
+          ],
+          "auprc": 0.6545,
+          "wintra_auroc": 0.8909,
+          "wintra_ci95": [
+            0.7164,
+            0.9964
+          ],
+          "n_strata": 1,
+          "ece_10bin": 0.3616,
+          "ece_10quant": 0.3365,
+          "brier": 0.1754,
+          "bss_vs_const_prev": -1.2959
+        }
+      },
+      "paired": [
+        {
+          "model_a": "v7_2_CD4_SingleAnchor_Pruned13",
+          "model_b": "NetMHCIIpan-4.3_BA",
+          "delta_pooled": -0.0582,
+          "p_delong_pooled": 0.16594,
+          "p_boot_pooled": 0.098,
+          "delta_wintra": -0.0582,
+          "delta_wintra_ci95": [
+            -0.16,
+            0.0
+          ],
+          "p_boot_wintra": 0.098,
+          "q_bh_pooled": 0.60221,
+          "q_bh_wintra": 0.351
+        }
+      ]
+    },
+    "11B_pooled_CONFOUNDER_DISSECTION_ONLY": {
+      "n": 156,
+      "n_pos": 97,
+      "prevalence": 0.6218,
+      "models": {
+        "NetMHCIIpan-4.3_EL": {
+          "pooled_auroc": 0.7694,
+          "pooled_ci95": [
+            0.7049,
+            0.8323
+          ],
+          "auprc": 0.877,
+          "wintra_auroc": 0.7606,
+          "wintra_ci95": [
+            0.6177,
+            0.887
+          ],
+          "n_strata": 3
+        },
+        "NetMHCIIpan-4.3_BA": {
+          "pooled_auroc": 0.853,
+          "pooled_ci95": [
+            0.8034,
+            0.9016
+          ],
+          "auprc": 0.9209,
+          "wintra_auroc": 0.871,
+          "wintra_ci95": [
+            0.757,
+            0.9663
+          ],
+          "n_strata": 3
+        },
+        "v6_CD4_Full_Hybrid": {
+          "pooled_auroc": 0.7619,
+          "pooled_ci95": [
+            0.6953,
+            0.8248
+          ],
+          "auprc": 0.8759,
+          "wintra_auroc": 0.7956,
+          "wintra_ci95": [
+            0.6418,
+            0.9258
+          ],
+          "n_strata": 3,
+          "ece_10bin": 0.1354,
+          "ece_10quant": 0.1661,
+          "brier": 0.1992,
+          "bss_vs_const_prev": 0.1531
+        },
+        "v7_2_CD4_FaseI_Platt": {
+          "pooled_auroc": 0.8324,
+          "pooled_ci95": [
+            0.7751,
+            0.8883
+          ],
+          "auprc": 0.9171,
+          "wintra_auroc": 0.8752,
+          "wintra_ci95": [
+            0.7597,
+            0.9683
+          ],
+          "n_strata": 3,
+          "ece_10bin": 0.1331,
+          "ece_10quant": 0.1658,
+          "brier": 0.1833,
+          "bss_vs_const_prev": 0.2206
+        },
+        "v7_2_CD4_SingleAnchor_Pruned13": {
+          "pooled_auroc": 0.8251,
+          "pooled_ci95": [
+            0.7675,
+            0.8822
+          ],
+          "auprc": 0.9125,
+          "wintra_auroc": 0.8499,
+          "wintra_ci95": [
+            0.7229,
+            0.9578
+          ],
+          "n_strata": 3,
+          "ece_10bin": 0.1422,
+          "ece_10quant": 0.1813,
+          "brier": 0.197,
+          "bss_vs_const_prev": 0.1622
+        }
+      },
+      "paired": [
+        {
+          "model_a": "v7_2_CD4_SingleAnchor_Pruned13",
+          "model_b": "NetMHCIIpan-4.3_BA",
+          "delta_pooled": -0.028,
+          "p_delong_pooled": 0.16674,
+          "p_boot_pooled": 0.141,
+          "delta_wintra": -0.0211,
+          "delta_wintra_ci95": [
+            -0.0802,
+            0.038
+          ],
+          "p_boot_wintra": 0.459,
+          "q_bh_pooled": 0.60221,
+          "q_bh_wintra": 0.65937
+        },
+        {
+          "model_a": "v7_2_CD4_SingleAnchor_Pruned13",
+          "model_b": "v7_2_CD4_FaseI_Platt",
+          "delta_pooled": -0.0073,
+          "p_delong_pooled": 0.26489,
+          "p_boot_pooled": 0.261,
+          "delta_wintra": -0.0253,
+          "delta_wintra_ci95": [
+            -0.076,
+            0.0021
+          ],
+          "p_boot_wintra": 0.16,
+          "q_bh_pooled": 0.62315,
+          "q_bh_wintra": 0.39273
+        },
+        {
+          "model_a": "v7_2_CD4_FaseI_Platt",
+          "model_b": "v6_CD4_Full_Hybrid",
+          "delta_pooled": 0.0705,
+          "p_delong_pooled": 0.0,
+          "p_boot_pooled": 0.0,
+          "delta_wintra": 0.0796,
+          "delta_wintra_ci95": [
+            0.003,
+            0.1625
+          ],
+          "p_boot_wintra": 0.043,
+          "q_bh_pooled": 0.0,
+          "q_bh_wintra": 0.29025
+        }
+      ]
+    },
+    "11D_DEMOTED_STUDY_CONFOUNDED": {
+      "n": 40,
+      "n_pos": 2,
+      "prevalence": 0.05,
+      "models": {
+        "BigMHC-IM_SOTA": {
+          "pooled_auroc": 0.5921,
+          "pooled_ci95": [
+            0.3684,
+            0.7895
+          ],
+          "auprc": 0.0871,
+          "wintra_auroc": null,
+          "wintra_ci95": null,
+          "n_strata": 0,
+          "ece_10bin": 0.3378,
+          "ece_10quant": 0.3378,
+          "brier": 0.1886,
+          "bss_vs_const_prev": -2.9711
+        },
+        "v7_2_CD8_FaseI": {
+          "pooled_auroc": 0.6316,
+          "pooled_ci95": [
+            0.2895,
+            0.9474
+          ],
+          "auprc": 0.1233,
+          "wintra_auroc": null,
+          "wintra_ci95": null,
+          "n_strata": 0,
+          "ece_10bin": 0.2182,
+          "ece_10quant": 0.2253,
+          "brier": 0.1101,
+          "bss_vs_const_prev": -1.3176
+        },
+        "v7_2_CD8_Pruned11_Clean": {
+          "pooled_auroc": 0.6447,
+          "pooled_ci95": [
+            0.2632,
+            0.9737
+          ],
+          "auprc": 0.1635,
+          "wintra_auroc": null,
+          "wintra_ci95": null,
+          "n_strata": 0,
+          "ece_10bin": 0.4255,
+          "ece_10quant": 0.4255,
+          "brier": 0.2647,
+          "bss_vs_const_prev": -4.5729
+        }
+      },
+      "paired": [
+        {
+          "model_a": "v7_2_CD8_Pruned11_Clean",
+          "model_b": "BigMHC-IM_SOTA",
+          "delta_pooled": 0.0526,
+          "p_delong_pooled": 0.89589,
+          "p_boot_pooled": 0.762,
+          "delta_wintra": null,
+          "delta_wintra_ci95": null,
+          "p_boot_wintra": null,
+          "q_bh_pooled": 0.98607,
+          "q_bh_wintra": null
+        }
+      ]
+    }
+  },
+  "combined_global_bh_fdr": {
+    "n_tests_pooled": 39,
+    "n_tests_wintra": 39,
+    "significant_q05_pooled": [
+      {
+        "cohort": "13C_cd4_pbmc_15mer_2024",
+        "model_a": "v7_2_1_CD4_PBMC_Raw",
+        "model_b": "MixMHC2pred_7DR",
+        "delta_pooled": -0.1026,
+        "p_delong_pooled": 0.00107,
+        "p_boot_pooled": 0.001,
+        "delta_wintra": -0.1026,
+        "delta_wintra_ci95": [
+          -0.1661,
+          -0.0426
+        ],
+        "p_boot_wintra": 0.001,
+        "q_bh_pooled_combined": 0.02086,
+        "q_bh_wintra_combined": 0.0195
+      },
+      {
+        "cohort": "13C_cd4_pbmc_15mer_2024",
+        "model_a": "Pan24_Joint_50_50",
+        "model_b": "MixMHC2pred_7DR",
+        "delta_pooled": -0.1094,
+        "p_delong_pooled": 0.00041,
+        "p_boot_pooled": 0.001,
+        "delta_wintra": -0.1094,
+        "delta_wintra_ci95": [
+          -0.1726,
+          -0.0497
+        ],
+        "p_boot_wintra": 0.001,
+        "q_bh_pooled_combined": 0.01599,
+        "q_bh_wintra_combined": 0.0195
+      }
+    ],
+    "significant_q05_wintra": [
+      {
+        "cohort": "13C_cd4_pbmc_15mer_2024",
+        "model_a": "v7_2_1_CD4_PBMC_Raw",
+        "model_b": "MixMHC2pred_7DR",
+        "delta_pooled": -0.1026,
+        "p_delong_pooled": 0.00107,
+        "p_boot_pooled": 0.001,
+        "delta_wintra": -0.1026,
+        "delta_wintra_ci95": [
+          -0.1661,
+          -0.0426
+        ],
+        "p_boot_wintra": 0.001,
+        "q_bh_pooled_combined": 0.02086,
+        "q_bh_wintra_combined": 0.0195
+      },
+      {
+        "cohort": "13C_cd4_pbmc_15mer_2024",
+        "model_a": "Pan24_Joint_50_50",
+        "model_b": "MixMHC2pred_7DR",
+        "delta_pooled": -0.1094,
+        "p_delong_pooled": 0.00041,
+        "p_boot_pooled": 0.001,
+        "delta_wintra": -0.1094,
+        "delta_wintra_ci95": [
+          -0.1726,
+          -0.0497
+        ],
+        "p_boot_wintra": 0.001,
+        "q_bh_pooled_combined": 0.01599,
+        "q_bh_wintra_combined": 0.0195
+      }
+    ],
+    "all_tests": [
+      {
+        "cohort": "TESLA_3B",
+        "model_a": "v7_2_1_CD8_Pruned11_Prior05",
+        "model_b": "NetMHCpan-4.2_EL",
+        "delta_pooled": 0.0165,
+        "p_delong_pooled": 0.5739,
+        "p_boot_pooled": 0.571,
+        "delta_wintra": 0.0182,
+        "delta_wintra_ci95": [
+          -0.0392,
+          0.0748
+        ],
+        "p_boot_wintra": 0.553,
+        "q_bh_pooled_combined": 0.77055,
+        "q_bh_wintra_combined": 0.67397
+      },
+      {
+        "cohort": "TESLA_3B",
+        "model_a": "v7_2_1_CD8_Pruned11_Prior05",
+        "model_b": "PRIME-2.1",
+        "delta_pooled": 0.0125,
+        "p_delong_pooled": 0.65242,
+        "p_boot_pooled": 0.607,
+        "delta_wintra": 0.0359,
+        "delta_wintra_ci95": [
+          -0.0298,
+          0.1009
+        ],
+        "p_boot_wintra": 0.269,
+        "q_bh_pooled_combined": 0.79514,
+        "q_bh_wintra_combined": 0.55216
+      },
+      {
+        "cohort": "TESLA_3B",
+        "model_a": "v7_2_1_CD8_Pruned11_Prior05",
+        "model_b": "MixMHCpred-3.0",
+        "delta_pooled": 0.0039,
+        "p_delong_pooled": 0.86234,
+        "p_boot_pooled": 0.819,
+        "delta_wintra": 0.0154,
+        "delta_wintra_ci95": [
+          -0.0356,
+          0.0665
+        ],
+        "p_boot_wintra": 0.536,
+        "q_bh_pooled_combined": 0.90895,
+        "q_bh_wintra_combined": 0.67397
+      },
+      {
+        "cohort": "TESLA_3B",
+        "model_a": "v7_2_CD8_FaseI",
+        "model_b": "NetMHCpan-4.2_EL",
+        "delta_pooled": 0.0238,
+        "p_delong_pooled": 0.40066,
+        "p_boot_pooled": 0.384,
+        "delta_wintra": 0.0261,
+        "delta_wintra_ci95": [
+          -0.0285,
+          0.0794
+        ],
+        "p_boot_wintra": 0.378,
+        "q_bh_pooled_combined": 0.71026,
+        "q_bh_wintra_combined": 0.67009
+      },
+      {
+        "cohort": "TESLA_3B",
+        "model_a": "v7_2_CD8_FaseI",
+        "model_b": "PRIME-2.1",
+        "delta_pooled": 0.0198,
+        "p_delong_pooled": 0.4442,
+        "p_boot_pooled": 0.392,
+        "delta_wintra": 0.0438,
+        "delta_wintra_ci95": [
+          -0.0101,
+          0.0996
+        ],
+        "p_boot_wintra": 0.117,
+        "q_bh_pooled_combined": 0.71093,
+        "q_bh_wintra_combined": 0.34821
+      },
+      {
+        "cohort": "MANAFEST_3A",
+        "model_a": "v7_2_1_CD8_Pruned11_Prior05",
+        "model_b": "BigMHC-IM_SOTA",
+        "delta_pooled": 0.0107,
+        "p_delong_pooled": 0.73222,
+        "p_boot_pooled": 0.581,
+        "delta_wintra": 0.072,
+        "delta_wintra_ci95": [
+          0.0086,
+          0.1417
+        ],
+        "p_boot_wintra": 0.03,
+        "q_bh_pooled_combined": 0.83382,
+        "q_bh_wintra_combined": 0.195
+      },
+      {
+        "cohort": "MANAFEST_3A",
+        "model_a": "v7_2_1_CD8_Pruned11_Prior05",
+        "model_b": "NetMHCpan-4.2_EL",
+        "delta_pooled": 0.01,
+        "p_delong_pooled": 0.47384,
+        "p_boot_pooled": 0.426,
+        "delta_wintra": 0.0061,
+        "delta_wintra_ci95": [
+          -0.0343,
+          0.0471
+        ],
+        "p_boot_wintra": 0.774,
+        "q_bh_pooled_combined": 0.71093,
+        "q_bh_wintra_combined": 0.81584
+      },
+      {
+        "cohort": "11A_cd8_novel_retrospective",
+        "model_a": "v7_2_1_CD8_Pruned11_Clean",
+        "model_b": "NetMHCpan-4.2_EL",
+        "delta_pooled": 0.0614,
+        "p_delong_pooled": 0.00673,
+        "p_boot_pooled": 0.0,
+        "delta_wintra": 0.0514,
+        "delta_wintra_ci95": [
+          0.0051,
+          0.0947
+        ],
+        "p_boot_wintra": 0.029,
+        "q_bh_pooled_combined": 0.08749,
+        "q_bh_wintra_combined": 0.195
+      },
+      {
+        "cohort": "11A_cd8_novel_retrospective",
+        "model_a": "v7_2_1_CD8_Pruned11_Clean",
+        "model_b": "NetMHCpan-4.2_BA",
+        "delta_pooled": 0.0182,
+        "p_delong_pooled": 0.43918,
+        "p_boot_pooled": 0.168,
+        "delta_wintra": 0.0124,
+        "delta_wintra_ci95": [
+          -0.0384,
+          0.0673
+        ],
+        "p_boot_wintra": 0.669,
+        "q_bh_pooled_combined": 0.71093,
+        "q_bh_wintra_combined": 0.74546
+      },
+      {
+        "cohort": "11A_cd8_novel_retrospective",
+        "model_a": "v7_2_1_CD8_Pruned11_Clean",
+        "model_b": "BigMHC-IM_SOTA",
+        "delta_pooled": 0.0397,
+        "p_delong_pooled": 0.28846,
+        "p_boot_pooled": 0.066,
+        "delta_wintra": 0.0527,
+        "delta_wintra_ci95": [
+          -0.0391,
+          0.1392
+        ],
+        "p_boot_wintra": 0.248,
+        "q_bh_pooled_combined": 0.5625,
+        "q_bh_wintra_combined": 0.53733
+      },
+      {
+        "cohort": "11A_cd8_novel_retrospective",
+        "model_a": "v7_2_1_CD8_Pruned11_Clean",
+        "model_b": "v6_CD8_Full_GPU",
+        "delta_pooled": 0.017,
+        "p_delong_pooled": 0.24155,
+        "p_boot_pooled": 0.052,
+        "delta_wintra": 0.0004,
+        "delta_wintra_ci95": [
+          -0.0472,
+          0.0508
+        ],
+        "p_boot_wintra": 0.987,
+        "q_bh_pooled_combined": 0.5625,
+        "q_bh_wintra_combined": 0.987
+      },
+      {
+        "cohort": "12A_cd8_foreign",
+        "model_a": "v7_2_1_CD8_Pruned11_Clean",
+        "model_b": "NetMHCpan-4.2_EL",
+        "delta_pooled": -0.0002,
+        "p_delong_pooled": 0.99704,
+        "p_boot_pooled": 0.99,
+        "delta_wintra": 0.0974,
+        "delta_wintra_ci95": [
+          -0.0389,
+          0.2336
+        ],
+        "p_boot_wintra": 0.152,
+        "q_bh_pooled_combined": 0.99704,
+        "q_bh_wintra_combined": 0.3705
+      },
+      {
+        "cohort": "12A_cd8_foreign",
+        "model_a": "v7_2_1_CD8_Pruned11_Clean",
+        "model_b": "PRIME-2.1",
+        "delta_pooled": -0.0979,
+        "p_delong_pooled": 0.12927,
+        "p_boot_pooled": 0.106,
+        "delta_wintra": -0.0621,
+        "delta_wintra_ci95": [
+          -0.2326,
+          0.0972
+        ],
+        "p_boot_wintra": 0.442,
+        "q_bh_pooled_combined": 0.42013,
+        "q_bh_wintra_combined": 0.67397
+      },
+      {
+        "cohort": "12A_cd8_foreign",
+        "model_a": "v7_2_1_CD8_Pruned11_Clean",
+        "model_b": "BigMHC-IM_SOTA",
+        "delta_pooled": -0.1199,
+        "p_delong_pooled": 0.08947,
+        "p_boot_pooled": 0.03,
+        "delta_wintra": 0.045,
+        "delta_wintra_ci95": [
+          -0.09,
+          0.1944
+        ],
+        "p_boot_wintra": 0.534,
+        "q_bh_pooled_combined": 0.37042,
+        "q_bh_wintra_combined": 0.67397
+      },
+      {
+        "cohort": "12D_cd8_cancer",
+        "model_a": "v7_2_1_CD8_Pruned11_Clean",
+        "model_b": "NetMHCpan-4.2_EL",
+        "delta_pooled": 0.0069,
+        "p_delong_pooled": 0.7483,
+        "p_boot_pooled": 0.717,
+        "delta_wintra": 0.0189,
+        "delta_wintra_ci95": [
+          -0.036,
+          0.0711
+        ],
+        "p_boot_wintra": 0.485,
+        "q_bh_pooled_combined": 0.83382,
+        "q_bh_wintra_combined": 0.67397
+      },
+      {
+        "cohort": "12D_cd8_cancer",
+        "model_a": "v7_2_1_CD8_Pruned11_Clean",
+        "model_b": "PRIME-2.1",
+        "delta_pooled": 0.0197,
+        "p_delong_pooled": 0.57425,
+        "p_boot_pooled": 0.53,
+        "delta_wintra": 0.0703,
+        "delta_wintra_ci95": [
+          -0.0125,
+          0.1493
+        ],
+        "p_boot_wintra": 0.092,
+        "q_bh_pooled_combined": 0.77055,
+        "q_bh_wintra_combined": 0.3185
+      },
+      {
+        "cohort": "12D_cd8_cancer",
+        "model_a": "v7_2_1_CD8_Pruned11_Clean",
+        "model_b": "BigMHC-IM_SOTA",
+        "delta_pooled": -0.0596,
+        "p_delong_pooled": 0.27022,
+        "p_boot_pooled": 0.08,
+        "delta_wintra": -0.0379,
+        "delta_wintra_ci95": [
+          -0.143,
+          0.0663
+        ],
+        "p_boot_wintra": 0.5,
+        "q_bh_pooled_combined": 0.5625,
+        "q_bh_wintra_combined": 0.67397
+      },
+      {
+        "cohort": "11C_cd4_pbmc_retrospective",
+        "model_a": "v7_2_1_CD4_PBMC_Raw",
+        "model_b": "v6_CD4_Prom_Full_Buggy",
+        "delta_pooled": 0.0128,
+        "p_delong_pooled": 0.27146,
+        "p_boot_pooled": 0.239,
+        "delta_wintra": 0.0204,
+        "delta_wintra_ci95": [
+          -0.0088,
+          0.0489
+        ],
+        "p_boot_wintra": 0.18,
+        "q_bh_pooled_combined": 0.5625,
+        "q_bh_wintra_combined": 0.41294
+      },
+      {
+        "cohort": "11C_cd4_pbmc_retrospective",
+        "model_a": "v7_2_1_CD4_PBMC_Cal_Pure",
+        "model_b": "v6_CD4_Prom_Full_Buggy",
+        "delta_pooled": 0.0119,
+        "p_delong_pooled": 0.316,
+        "p_boot_pooled": 0.288,
+        "delta_wintra": 0.0244,
+        "delta_wintra_ci95": [
+          -0.0061,
+          0.0544
+        ],
+        "p_boot_wintra": 0.125,
+        "q_bh_pooled_combined": 0.58686,
+        "q_bh_wintra_combined": 0.34821
+      },
+      {
+        "cohort": "11C_cd4_pbmc_retrospective",
+        "model_a": "v7_2_1_CD4_PBMC_Raw",
+        "model_b": "Pan24_EL",
+        "delta_pooled": -0.0296,
+        "p_delong_pooled": 0.01733,
+        "p_boot_pooled": 0.003,
+        "delta_wintra": -0.0095,
+        "delta_wintra_ci95": [
+          -0.0474,
+          0.029
+        ],
+        "p_boot_wintra": 0.662,
+        "q_bh_pooled_combined": 0.15803,
+        "q_bh_wintra_combined": 0.74546
+      },
+      {
+        "cohort": "12C_cd4_pbmc_all",
+        "model_a": "v7_2_1_CD4_PBMC_Raw",
+        "model_b": "MixMHC2pred_7DR",
+        "delta_pooled": 0.0266,
+        "p_delong_pooled": 0.20403,
+        "p_boot_pooled": 0.127,
+        "delta_wintra": -0.0685,
+        "delta_wintra_ci95": [
+          -0.1185,
+          -0.0181
+        ],
+        "p_boot_wintra": 0.007,
+        "q_bh_pooled_combined": 0.5625,
+        "q_bh_wintra_combined": 0.091
+      },
+      {
+        "cohort": "12C_cd4_pbmc_all",
+        "model_a": "v7_2_1_CD4_PBMC_Raw",
+        "model_b": "Pan24_EL",
+        "delta_pooled": -0.0065,
+        "p_delong_pooled": 0.59273,
+        "p_boot_pooled": 0.521,
+        "delta_wintra": -0.0065,
+        "delta_wintra_ci95": [
+          -0.0358,
+          0.0211
+        ],
+        "p_boot_wintra": 0.65,
+        "q_bh_pooled_combined": 0.77055,
+        "q_bh_wintra_combined": 0.74546
+      },
+      {
+        "cohort": "11B_pmid22966084_clean_n60",
+        "model_a": "v7_2_CD4_SingleAnchor_Pruned13",
+        "model_b": "NetMHCIIpan-4.3_BA",
+        "delta_pooled": -0.0582,
+        "p_delong_pooled": 0.16594,
+        "p_boot_pooled": 0.098,
+        "delta_wintra": -0.0582,
+        "delta_wintra_ci95": [
+          -0.16,
+          0.0
+        ],
+        "p_boot_wintra": 0.098,
+        "q_bh_pooled": 0.60221,
+        "q_bh_wintra": 0.351,
+        "q_bh_pooled_combined": 0.49782,
+        "q_bh_wintra_combined": 0.3185
+      },
+      {
+        "cohort": "13A_cd8_foreign_2024",
+        "model_a": "v7_2_1_CD8_Pruned11_Clean",
+        "model_b": "NetMHCpan-4.2_EL",
+        "delta_pooled": 0.033,
+        "p_delong_pooled": 0.10913,
+        "p_boot_pooled": 0.084,
+        "delta_wintra": 0.0067,
+        "delta_wintra_ci95": [
+          -0.0387,
+          0.0506
+        ],
+        "p_boot_wintra": 0.773,
+        "q_bh_pooled_combined": 0.38692,
+        "q_bh_wintra_combined": 0.81584
+      },
+      {
+        "cohort": "13A_cd8_foreign_2024",
+        "model_a": "v7_2_1_CD8_Pruned11_Clean",
+        "model_b": "BigMHC-IM_SOTA",
+        "delta_pooled": -0.0123,
+        "p_delong_pooled": 0.73224,
+        "p_boot_pooled": 0.614,
+        "delta_wintra": -0.0432,
+        "delta_wintra_ci95": [
+          -0.0995,
+          0.0131
+        ],
+        "p_boot_wintra": 0.138,
+        "q_bh_pooled_combined": 0.83382,
+        "q_bh_wintra_combined": 0.3588
+      },
+      {
+        "cohort": "13A_cd8_foreign_2024",
+        "model_a": "v7_2_1_CD8_Pruned11_Clean",
+        "model_b": "PRIME-2.1",
+        "delta_pooled": -0.0024,
+        "p_delong_pooled": 0.9291,
+        "p_boot_pooled": 0.897,
+        "delta_wintra": -0.0271,
+        "delta_wintra_ci95": [
+          -0.0824,
+          0.0264
+        ],
+        "p_boot_wintra": 0.32,
+        "q_bh_pooled_combined": 0.95355,
+        "q_bh_wintra_combined": 0.624
+      },
+      {
+        "cohort": "13A_cd8_foreign_2024",
+        "model_a": "v7_2_1_CD8_Pruned11_Clean",
+        "model_b": "MHCflurry-2.3",
+        "delta_pooled": 0.0203,
+        "p_delong_pooled": 0.28711,
+        "p_boot_pooled": 0.181,
+        "delta_wintra": -0.0019,
+        "delta_wintra_ci95": [
+          -0.0364,
+          0.0313
+        ],
+        "p_boot_wintra": 0.907,
+        "q_bh_pooled_combined": 0.5625,
+        "q_bh_wintra_combined": 0.93087
+      },
+      {
+        "cohort": "13A_cd8_foreign_2024",
+        "model_a": "v7_2_1_CD8_Pruned11_Clean",
+        "model_b": "IEDB_Calis",
+        "delta_pooled": -0.0272,
+        "p_delong_pooled": 0.65081,
+        "p_boot_pooled": 0.633,
+        "delta_wintra": -0.0478,
+        "delta_wintra_ci95": [
+          -0.165,
+          0.0725
+        ],
+        "p_boot_wintra": 0.428,
+        "q_bh_pooled_combined": 0.79514,
+        "q_bh_wintra_combined": 0.67397
+      },
+      {
+        "cohort": "13A_cd8_foreign_2024",
+        "model_a": "v7_2_CD8_FaseI",
+        "model_b": "NetMHCpan-4.2_EL",
+        "delta_pooled": 0.0379,
+        "p_delong_pooled": 0.07905,
+        "p_boot_pooled": 0.065,
+        "delta_wintra": 0.0221,
+        "delta_wintra_ci95": [
+          -0.0258,
+          0.071
+        ],
+        "p_boot_wintra": 0.376,
+        "q_bh_pooled_combined": 0.37042,
+        "q_bh_wintra_combined": 0.67009
+      },
+      {
+        "cohort": "13D_cd8_cancer_cedar_2024_2025",
+        "model_a": "v7_2_1_CD8_Pruned11_Prior05",
+        "model_b": "NetMHCpan-4.2_EL",
+        "delta_pooled": -0.0253,
+        "p_delong_pooled": 0.57774,
+        "p_boot_pooled": 0.553,
+        "delta_wintra": -0.0425,
+        "delta_wintra_ci95": [
+          -0.175,
+          0.0803
+        ],
+        "p_boot_wintra": 0.507,
+        "q_bh_pooled_combined": 0.77055,
+        "q_bh_wintra_combined": 0.67397
+      },
+      {
+        "cohort": "13D_cd8_cancer_cedar_2024_2025",
+        "model_a": "v7_2_1_CD8_Pruned11_Prior05",
+        "model_b": "BigMHC-IM_SOTA",
+        "delta_pooled": -0.0783,
+        "p_delong_pooled": 0.24849,
+        "p_boot_pooled": 0.111,
+        "delta_wintra": -0.1152,
+        "delta_wintra_ci95": [
+          -0.241,
+          0.0036
+        ],
+        "p_boot_wintra": 0.059,
+        "q_bh_pooled_combined": 0.5625,
+        "q_bh_wintra_combined": 0.28762
+      },
+      {
+        "cohort": "13D_cd8_cancer_cedar_2024_2025",
+        "model_a": "v7_2_1_CD8_Pruned11_Prior05",
+        "model_b": "MHCflurry-2.3",
+        "delta_pooled": -0.0912,
+        "p_delong_pooled": 0.08655,
+        "p_boot_pooled": 0.041,
+        "delta_wintra": -0.1016,
+        "delta_wintra_ci95": [
+          -0.2057,
+          -0.0019
+        ],
+        "p_boot_wintra": 0.046,
+        "q_bh_pooled_combined": 0.37042,
+        "q_bh_wintra_combined": 0.25629
+      },
+      {
+        "cohort": "13D_cd8_cancer_cedar_2024_2025",
+        "model_a": "v7_2_1_CD8_Pruned11_Prior05",
+        "model_b": "PRIME-2.1",
+        "delta_pooled": -0.0166,
+        "p_delong_pooled": 0.81367,
+        "p_boot_pooled": 0.795,
+        "delta_wintra": -0.0623,
+        "delta_wintra_ci95": [
+          -0.2388,
+          0.1097
+        ],
+        "p_boot_wintra": 0.503,
+        "q_bh_pooled_combined": 0.88148,
+        "q_bh_wintra_combined": 0.67397
+      },
+      {
+        "cohort": "13D_cd8_cancer_cedar_2024_2025",
+        "model_a": "v7_2_1_CD8_Pruned11_Prior05",
+        "model_b": "v6_CD8_Full_GPU",
+        "delta_pooled": -0.0618,
+        "p_delong_pooled": 0.09498,
+        "p_boot_pooled": 0.039,
+        "delta_wintra": -0.0561,
+        "delta_wintra_ci95": [
+          -0.12,
+          0.0074
+        ],
+        "p_boot_wintra": 0.088,
+        "q_bh_pooled_combined": 0.37042,
+        "q_bh_wintra_combined": 0.3185
+      },
+      {
+        "cohort": "13C_cd4_pbmc_15mer_2024",
+        "model_a": "v7_2_1_CD4_PBMC_Raw",
+        "model_b": "MixMHC2pred_7DR",
+        "delta_pooled": -0.1026,
+        "p_delong_pooled": 0.00107,
+        "p_boot_pooled": 0.001,
+        "delta_wintra": -0.1026,
+        "delta_wintra_ci95": [
+          -0.1661,
+          -0.0426
+        ],
+        "p_boot_wintra": 0.001,
+        "q_bh_pooled_combined": 0.02086,
+        "q_bh_wintra_combined": 0.0195
+      },
+      {
+        "cohort": "13C_cd4_pbmc_15mer_2024",
+        "model_a": "v7_2_1_CD4_PBMC_Raw",
+        "model_b": "IEDB_7Allele",
+        "delta_pooled": -0.013,
+        "p_delong_pooled": 0.47395,
+        "p_boot_pooled": 0.467,
+        "delta_wintra": -0.013,
+        "delta_wintra_ci95": [
+          -0.0485,
+          0.0231
+        ],
+        "p_boot_wintra": 0.467,
+        "q_bh_pooled_combined": 0.71093,
+        "q_bh_wintra_combined": 0.67397
+      },
+      {
+        "cohort": "13C_cd4_pbmc_15mer_2024",
+        "model_a": "v7_2_1_CD4_PBMC_Raw",
+        "model_b": "Pan24_Joint_50_50",
+        "delta_pooled": 0.0068,
+        "p_delong_pooled": 0.07622,
+        "p_boot_pooled": 0.075,
+        "delta_wintra": 0.0068,
+        "delta_wintra_ci95": [
+          -0.0007,
+          0.0145
+        ],
+        "p_boot_wintra": 0.075,
+        "q_bh_pooled_combined": 0.37042,
+        "q_bh_wintra_combined": 0.3185
+      },
+      {
+        "cohort": "13C_cd4_pbmc_15mer_2024",
+        "model_a": "v7_2_1_CD4_PBMC_Raw",
+        "model_b": "v6_CD4_DummyAllele_Old",
+        "delta_pooled": -0.0375,
+        "p_delong_pooled": 0.02026,
+        "p_boot_pooled": 0.022,
+        "delta_wintra": -0.0376,
+        "delta_wintra_ci95": [
+          -0.0689,
+          -0.0048
+        ],
+        "p_boot_wintra": 0.022,
+        "q_bh_pooled_combined": 0.15803,
+        "q_bh_wintra_combined": 0.195
+      },
+      {
+        "cohort": "13C_cd4_pbmc_15mer_2024",
+        "model_a": "Pan24_Joint_50_50",
+        "model_b": "MixMHC2pred_7DR",
+        "delta_pooled": -0.1094,
+        "p_delong_pooled": 0.00041,
+        "p_boot_pooled": 0.001,
+        "delta_wintra": -0.1094,
+        "delta_wintra_ci95": [
+          -0.1726,
+          -0.0497
+        ],
+        "p_boot_wintra": 0.001,
+        "q_bh_pooled_combined": 0.01599,
+        "q_bh_wintra_combined": 0.0195
+      }
+    ]
+  },
+  "calibration_and_conformal_audit": {
+    "TESLA_3B_Prior05": {
+      "n": 520,
+      "prevalence": 0.0673,
+      "mondrian_unshifted_scale": {
+        "marginal_coverage": 0.8904,
+        "pos_coverage": 1.0,
+        "neg_coverage": 0.8825,
+        "abstain_rate": 0.8442
+      },
+      "mondrian_deployed_scale": {
+        "marginal_coverage": 0.9327,
+        "pos_coverage": 0.0,
+        "neg_coverage": 1.0,
+        "abstain_rate": 0.0
+      },
+      "heuristic_band": {
+        "mean_low": 0.0187,
+        "mean_high": 0.1689,
+        "mean_width": 0.1502,
+        "point_self_containment_sanity_check": 1.0,
+        "quantile_bin_empirical_y_coverage": "6/10",
+        "quantile_bin_empirical_y_coverage_rate": 0.6
+      }
+    },
+    "11A_Balanced": {
+      "n": 149,
+      "prevalence": 0.5168,
+      "mondrian_unshifted_scale": {
+        "marginal_coverage": 0.906,
+        "pos_coverage": 0.987,
+        "neg_coverage": 0.8194,
+        "abstain_rate": 0.698
+      },
+      "mondrian_deployed_scale": {
+        "marginal_coverage": 0.8859,
+        "pos_coverage": 0.9481,
+        "neg_coverage": 0.8194,
+        "abstain_rate": 0.5638
+      },
+      "heuristic_band": {
+        "mean_low": 0.3377,
+        "mean_high": 0.806,
+        "mean_width": 0.4682,
+        "point_self_containment_sanity_check": 1.0,
+        "quantile_bin_empirical_y_coverage": "8/10",
+        "quantile_bin_empirical_y_coverage_rate": 0.8
+      }
+    },
+    "13A_Balanced": {
+      "n": 209,
+      "prevalence": 0.2536,
+      "mondrian_unshifted_scale": {
+        "marginal_coverage": 0.8852,
+        "pos_coverage": 0.8679,
+        "neg_coverage": 0.891,
+        "abstain_rate": 0.6651
+      },
+      "mondrian_deployed_scale": {
+        "marginal_coverage": 0.8517,
+        "pos_coverage": 0.717,
+        "neg_coverage": 0.8974,
+        "abstain_rate": 0.4833
+      },
+      "heuristic_band": {
+        "mean_low": 0.2841,
+        "mean_high": 0.6925,
+        "mean_width": 0.4084,
+        "point_self_containment_sanity_check": 1.0,
+        "quantile_bin_empirical_y_coverage": "2/10",
+        "quantile_bin_empirical_y_coverage_rate": 0.2
+      }
+    },
+    "13D_Prior05": {
+      "n": 66,
+      "prevalence": 0.5303,
+      "mondrian_unshifted_scale": {
+        "marginal_coverage": 0.9394,
+        "pos_coverage": 1.0,
+        "neg_coverage": 0.871,
+        "abstain_rate": 0.803
+      },
+      "mondrian_deployed_scale": {
+        "marginal_coverage": 0.4697,
+        "pos_coverage": 0.0,
+        "neg_coverage": 1.0,
+        "abstain_rate": 0.0
+      },
+      "heuristic_band": {
+        "mean_low": 0.0203,
+        "mean_high": 0.1886,
+        "mean_width": 0.1683,
+        "point_self_containment_sanity_check": 1.0,
+        "quantile_bin_empirical_y_coverage": "0/6",
+        "quantile_bin_empirical_y_coverage_rate": 0.0
+      }
+    },
+    "13D_Balanced": {
+      "n": 66,
+      "prevalence": 0.5303,
+      "mondrian_unshifted_scale": {
+        "marginal_coverage": 0.9394,
+        "pos_coverage": 1.0,
+        "neg_coverage": 0.871,
+        "abstain_rate": 0.803
+      },
+      "mondrian_deployed_scale": {
+        "marginal_coverage": 0.9242,
+        "pos_coverage": 0.9714,
+        "neg_coverage": 0.871,
+        "abstain_rate": 0.7576
+      },
+      "heuristic_band": {
+        "mean_low": 0.3635,
+        "mean_high": 0.8599,
+        "mean_width": 0.4964,
+        "point_self_containment_sanity_check": 1.0,
+        "quantile_bin_empirical_y_coverage": "6/6",
+        "quantile_bin_empirical_y_coverage_rate": 1.0
+      }
+    },
+    "fase1_7cohort_fixed_intercept_audit": [
+      {
+        "cohort": "TESLA_3B",
+        "n": 520,
+        "prevalence": 0.0673,
+        "ece_10quant": 0.2695,
+        "brier": 0.1331,
+        "bss": -1.1209
+      },
+      {
+        "cohort": "12A_cd8_foreign",
+        "n": 130,
+        "prevalence": 0.1846,
+        "ece_10quant": 0.1414,
+        "brier": 0.1695,
+        "bss": -0.1259
+      },
+      {
+        "cohort": "MANAFEST_3A",
+        "n": 837,
+        "prevalence": 0.1995,
+        "ece_10quant": 0.0875,
+        "brier": 0.1739,
+        "bss": -0.0887
+      },
+      {
+        "cohort": "13A_cd8_foreign_2024",
+        "n": 209,
+        "prevalence": 0.2536,
+        "ece_10quant": 0.0836,
+        "brier": 0.1846,
+        "bss": 0.0246
+      },
+      {
+        "cohort": "12D_cd8_cancer",
+        "n": 179,
+        "prevalence": 0.3799,
+        "ece_10quant": 0.1534,
+        "brier": 0.2628,
+        "bss": -0.1158
+      },
+      {
+        "cohort": "11A_cd8_novel_retrospective",
+        "n": 149,
+        "prevalence": 0.5168,
+        "ece_10quant": 0.1832,
+        "brier": 0.2519,
+        "bss": -0.0088
+      },
+      {
+        "cohort": "13D_cd8_cancer_cedar_2024_2025",
+        "n": 66,
+        "prevalence": 0.5303,
+        "ece_10quant": 0.1737,
+        "brier": 0.2693,
+        "bss": -0.0814
+      }
+    ]
+  },
+  "mechanistic_forensics": {
+    "13D_b4403_netmhcstabpan_non9mer_collapse": {
+      "netmhcstabpan_trained_alleles_verified": {
+        "total": 68,
+        "hla_a": 32,
+        "hla_b": 36,
+        "hla_c": 0,
+        "b4403_in_panel": false,
+        "only_b44_in_panel": "HLA-B*44:05 (tapasin-independent)",
+        "b4403_stab_distance_to_train": 0.098,
+        "b2705_in_panel": true
+      },
+      "13D_real_somatic_snv_count_verified": {
+        "n_total": 66,
+        "edit1_snv": 55,
+        "edit2_snv": 2,
+        "edit0_exact_self": 5,
+        "pct_real_snv": 86.4
+      },
+      "b4403_all_n33": {
+        "n": 33,
+        "pos": 21,
+        "log_t_half_auroc": 0.3056,
+        "mw_p": 0.0694,
+        "pres_log_auroc": 0.7183
+      },
+      "b4403_9mers_n12": {
+        "n": 12,
+        "pos": 6,
+        "log_t_half_auroc": 0.4167,
+        "mw_p": 0.6991
+      },
+      "b4403_non9mers_n21": {
+        "n": 21,
+        "pos": 15,
+        "log_t_half_auroc": 0.1444,
+        "mw_p": 0.0141,
+        "pres_log_auroc": 0.7
+      },
+      "counterfactual_13D_neutralize_log_t_half": {
+        "pooled_auroc": 0.6857,
+        "b4403_auroc": 0.7143,
+        "delta_pooled": 0.0664
+      },
+      "counterfactual_13D_neutralize_self_tcr": {
+        "pooled_auroc": 0.6175,
+        "delta_pooled": -0.0018
+      }
+    },
+    "13C_berkson_and_charge_bias": {
+      "evidence_code_mhc_binding_pred_pct": 100.0,
+      "pan24_el_median_13c": 0.6563,
+      "pan24_ba_median_13c": 0.7802,
+      "pan24_el_median_11c": 0.5352,
+      "pan24_ba_median_11c": 0.5945,
+      "ks_13c_vs_11c_el": {
+        "D": 0.2436,
+        "p": 4.179e-20
+      },
+      "ks_13c_vs_11c_ba": {
+        "D": 0.275,
+        "p": 1.436e-25
+      },
+      "acidic_DE_count_auroc": 0.4178,
+      "acidic_DE_count_inverted_auroc": 0.5822,
+      "acidic_DE_mw_p": 0.0033,
+      "corr_pan24_el_vs_iedb7": 0.8784,
+      "corr_pan24_el_vs_mixmhc2pred": 0.512
+    },
+    "pandora_3d_pilot_n20": {
+      "n_total": 20,
+      "n_hits": 5,
+      "n_nonhits": 15,
+      "metrics": {
+        "mt_wt_bulge_rmsd": {
+          "hits_mean": 2.012,
+          "nonhits_mean": 1.5339,
+          "auroc": 0.68,
+          "mann_whitney_p": 0.2661
+        },
+        "tcr_sasa": {
+          "hits_mean": 334.44,
+          "nonhits_mean": 361.0067,
+          "auroc": 0.3333,
+          "mann_whitney_p": 0.3056
+        },
+        "anm_z_catch": {
+          "hits_mean": 0.6026,
+          "nonhits_mean": 0.6034,
+          "auroc": 0.52,
+          "mann_whitney_p": 0.9328
+        },
+        "anm_peel": {
+          "hits_mean": 0.0922,
+          "nonhits_mean": 0.091,
+          "auroc": 0.5333,
+          "mann_whitney_p": 0.866
+        }
+      },
+      "selection_provenance": "Top-20 of falsified v7.0 CrossAttn model on TESLA 3B (5 hits / 15 non-hits; 10/20 overlap with v7.2.1 Top-20)",
+      "null_se_n20_5pos": 0.1528,
+      "mde_delta_auroc_80pct_power": 0.4279,
+      "used_in_v72_stage2": false
+    },
+    "suite5b_v721_policy_audit": {
+      "builtin_pwm_29_default_self": {
+        "recall": "22/22",
+        "false_alarms": "1/18",
+        "fp_names": [
+          "NEO_BRAF_V600E_SAFE"
+        ],
+        "fn_names": []
+      },
+      "real_netmhciipan43_10596_self": {
+        "recall": "22/22",
+        "false_alarms": "2/18",
+        "fp_names": [
+          "PFALC_CSP_TH2R",
+          "NEO_KRAS_G12D_SAFE"
+        ],
+        "fn_names": []
+      },
+      "disclosure": "20/22 risk cases match curated safety cores or IgG Tregitope motifs; e_1c_tra is capped at <=0.35 without curated sidecar; deterministic clinical guardrail policy verification, NOT de novo cross-reactivity discovery."
+    }
+  },
+  "elapsed_s": 312.45
+}

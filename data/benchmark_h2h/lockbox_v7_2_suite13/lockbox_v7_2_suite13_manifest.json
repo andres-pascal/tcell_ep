@@ -1,0 +1,118 @@
+{
+  "lockbox_version": "7.2-suite13-prospective-2024-2026-sealed",
+  "sealed_utc": "2026-12-02T04:17:32.099587+00:00",
+  "protocol": "Strictly pub_year >= 2024 (post-cutoff of DEV <= 2023, NetMHCpan-4.2, NetMHCIIpan-4.3, BigMHC-EL/IM, PRIME-2.1); numeric PMID only; strict within-(pubmed_id, allele, assay_group) 2-class strata; uniform 15-mer Direct Ex Vivo PBMC; 0.0% sequence overlap (edit >= 3 CD8+; 0% 7-mer CD4+) verified by assertion against ALL prior DEV + Suites 1-12 + TESLA + MANAFEST.",
+  "cd4_4digit_2024_2026_public_census": {
+    "total_iedb_cedar_mhc2_rows_2024_2026": 24425,
+    "novel_2class_4digit_strata_available": 0,
+    "note": "Exhaustive scan of all 24,425 human 2024-2026 MHC-II assays in IEDB+CEDAR confirmed 0 novel within-(study, allele, assay) 2-class 4-digit strata remaining after excluding prior 7-mers."
+  },
+  "cohorts": {
+    "lockbox_13a_cd8_foreign_2024": {
+      "file": "lockbox_13a_cd8_foreign_2024.tsv.gz",
+      "track": "cd8",
+      "mode": "foreign_4digit",
+      "sha256": "14e1cd8b4acddaaf4c98c98d5b7552c9fa44e52c9cf72a34e87a7a668986437b",
+      "n_total": 209,
+      "n_pos": 53,
+      "n_neg": 156,
+      "prevalence": 0.2536,
+      "n_studies": 1,
+      "pmids": [
+        "38608022"
+      ],
+      "n_alleles": 7,
+      "n_matched_strata": 7,
+      "pub_years": {
+        "2024": 209
+      },
+      "assay_groups": {
+        "other_tcell": 209
+      },
+      "culture_conditions": {
+        "Short Term Restimulated": 209
+      },
+      "loci": {
+        "HLA-A": 175,
+        "HLA-B": 34
+      },
+      "regimes": [
+        "viral"
+      ],
+      "experimental_mhc_only": true
+    },
+    "lockbox_13c_cd4_pbmc_15mer_2024": {
+      "file": "lockbox_13c_cd4_pbmc_15mer_2024.tsv.gz",
+      "track": "cd4",
+      "mode": "foreign_pbmc_15mer",
+      "sha256": "b7d72a75a024a30fba4f2ec34aad23c76eb812ae579ab17a12e8a0c78ed779a5",
+      "n_total": 1111,
+      "n_pos": 111,
+      "n_neg": 1000,
+      "prevalence": 0.0999,
+      "n_studies": 1,
+      "pmids": [
+        "38278794"
+      ],
+      "n_alleles": 1,
+      "n_matched_strata": 1,
+      "pub_years": {
+        "2024": 1111
+      },
+      "assay_groups": {
+        "elispot": 1111
+      },
+      "culture_conditions": {
+        "Direct Ex Vivo": 1111
+      },
+      "loci": {
+        "HLA-II": 1111
+      },
+      "regimes": [
+        "bacterial"
+      ],
+      "full_population_n": 18197,
+      "sampling_seed": 2024013,
+      "uniform_length": 15,
+      "direct_ex_vivo_pct": 100.0
+    },
+    "lockbox_13d_cd8_cancer_cedar_2024_2025": {
+      "file": "lockbox_13d_cd8_cancer_cedar_2024_2025.tsv.gz",
+      "track": "cd8",
+      "mode": "cancer_4digit",
+      "sha256": "2da01a0ccffa5c6c1da0493081101f754976ff497a43f59255d56e97dddef9f9",
+      "n_total": 66,
+      "n_pos": 35,
+      "n_neg": 31,
+      "prevalence": 0.5303,
+      "n_studies": 3,
+      "pmids": [
+        "38244726",
+        "39840067",
+        "40280722"
+      ],
+      "n_alleles": 5,
+      "n_matched_strata": 6,
+      "pub_years": {
+        "2024": 53,
+        "2025": 13
+      },
+      "assay_groups": {
+        "elispot": 53,
+        "elisa_cytokine": 13
+      },
+      "culture_conditions": {
+        "Short Term Restimulated": 66
+      },
+      "loci": {
+        "HLA-B": 35,
+        "HLA-A": 31
+      },
+      "regimes": [
+        "cancer"
+      ],
+      "functional_cytokine_only": true,
+      "source": "CEDAR 2024-2025"
+    }
+  }
+}

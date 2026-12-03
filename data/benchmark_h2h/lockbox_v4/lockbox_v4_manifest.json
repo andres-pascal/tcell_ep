@@ -1,0 +1,78 @@
+{
+  "lockbox_version": "2.0-cd4-v4-sealed-pre-code",
+  "sealed_utc": "2026-12-01T04:31:00.513816+00:00",
+  "protocol": "Sealed BEFORE any CD4+ v4 code, feature, or atlas edits; symmetric 0% 7-mer overlap with all prior CD4+ sets AND TLimmuno2 (IMM+BA); evaluated ONCE blind after v4 freeze.",
+  "universal_exclusion_peptides": 30470,
+  "universal_exclusion_7mers": 201207,
+  "safety_suite_5b": {
+    "file": "suite5b_safety_cd4_expanded.tsv.gz",
+    "sha256": "7e8f5a8ec798c38bcc1c47cc02c30ee79fbbd73131d68e472edc21a4210b2dae",
+    "n_total": 40
+  },
+  "cohorts": {
+    "lockbox_7a_cd4_prospective_2025_allele": {
+      "file": "lockbox_7a_cd4_prospective_2025_allele.tsv.gz",
+      "sha256": "b95546ea6d9bfaaf3c451533217dcd04aeda4b6a21daa78709a46172ad13bf24",
+      "n_total": 50,
+      "n_pos": 27,
+      "n_neg": 23,
+      "n_alleles": 5,
+      "n_alleles_intra_ge5": 1,
+      "n_neg_clusters": 18,
+      "min_pub_year": 2025,
+      "max_pub_year": 2026
+    },
+    "lockbox_7a_cd4_prospective_2025_promiscuous": {
+      "file": "lockbox_7a_cd4_prospective_2025_promiscuous.tsv.gz",
+      "sha256": "145de07121836d6b97db21a53e450c98fe4f5d4208ef573fbd79af40150dbbad",
+      "n_total": 199,
+      "n_pos": 114,
+      "n_neg": 85,
+      "n_alleles": 1,
+      "n_alleles_intra_ge5": 1,
+      "n_neg_clusters": 30,
+      "min_pub_year": 2025,
+      "max_pub_year": 2026
+    },
+    "lockbox_7b_cd4_gold_direct": {
+      "file": "lockbox_7b_cd4_gold_direct.tsv.gz",
+      "sha256": "36ad4f5aa56ef61cac38679c0bae44a946b7505be95d25710c94abebfa98f038",
+      "n_total": 484,
+      "n_pos": 293,
+      "n_neg": 191,
+      "n_alleles": 31,
+      "n_alleles_intra_ge5": 10,
+      "n_neg_clusters": 16,
+      "min_pub_year": 1999,
+      "max_pub_year": 2024
+    },
+    "lockbox_7c_cd4_clinical_patients": {
+      "file": "lockbox_7c_cd4_clinical_patients.tsv.gz",
+      "sha256": "6e469ed9daa140a6ab583cb71a8109a131909cd84ed636ed608f944ca7257c46",
+      "n_total": 749,
+      "n_pos": 61,
+      "n_neg": 688,
+      "n_alleles": 8,
+      "n_alleles_intra_ge5": 4,
+      "n_neg_clusters": 604,
+      "min_pub_year": 2020,
+      "max_pub_year": 2020
+    },
+    "lockbox_7c_cd4_clinical_mt_wt": {
+      "file": "lockbox_7c_cd4_clinical_mt_wt.tsv.gz",
+      "sha256": "5c22eb52af806244994fd7f37d108d90a92844c7654241f096c168bb2dd05b61",
+      "n_total": 41,
+      "n_pos": 32,
+      "n_neg": 9,
+      "n_alleles": 15,
+      "n_alleles_intra_ge5": 0,
+      "n_neg_clusters": 9,
+      "min_pub_year": 2021,
+      "max_pub_year": 2021
+    }
+  },
+  "cd8_invariance_sentinel": {
+    "file": "cd8_invariance_sentinel_v3_final.parquet",
+    "sha256": "9a00d0cf065db5ae144268ba4450a717bc6b3d6e431ebf12ca377465d2adf14c"
+  }
+}

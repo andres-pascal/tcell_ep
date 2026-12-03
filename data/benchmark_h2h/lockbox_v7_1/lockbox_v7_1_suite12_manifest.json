@@ -1,0 +1,52 @@
+{
+  "lockbox_version": "7.1-suite12-regime-separated-sealed-pre-code",
+  "sealed_utc": "2026-12-02T00:42:38.806495+00:00",
+  "protocol": "Sealed BEFORE any v7.1 edits to src/; strictly regime-separated 2-class cohorts; 0% overlap with ALL DEV, Suites 1-11, TESLA, and MANAFEST.",
+  "cohorts": {
+    "lockbox_12a_cd8_foreign_twoclass": {
+      "file": "lockbox_12a_cd8_foreign_twoclass.tsv.gz",
+      "track": "cd8",
+      "promiscuous": false,
+      "sha256": "97cc5388ea6e06f09edb97b5ae97c49a98d32f14085c330851c5e3522d6b5a9c",
+      "n_total": 130,
+      "n_pos": 24,
+      "n_neg": 106,
+      "n_studies": 2,
+      "n_alleles": 4,
+      "regimes": [
+        "viral"
+      ]
+    },
+    "lockbox_12d_cd8_cancer_twoclass": {
+      "file": "lockbox_12d_cd8_cancer_twoclass.tsv.gz",
+      "track": "cd8",
+      "promiscuous": false,
+      "sha256": "beba1b4b13f3b36eb9ea13d2ac9176461f902569d451a8397226e9e8a3502b9a",
+      "n_total": 179,
+      "n_pos": 68,
+      "n_neg": 111,
+      "n_studies": 6,
+      "n_alleles": 13,
+      "regimes": [
+        "cancer"
+      ]
+    },
+    "lockbox_12c_cd4_pbmc_foreign_twoclass": {
+      "file": "lockbox_12c_cd4_pbmc_foreign_twoclass.tsv.gz",
+      "track": "cd4",
+      "promiscuous": true,
+      "sha256": "9c02e71d00fd16e5ee9c085008307e8185fb8c5c46258906a92864f43c25e39a",
+      "n_total": 759,
+      "n_pos": 418,
+      "n_neg": 341,
+      "n_studies": 20,
+      "n_alleles": 1,
+      "regimes": [
+        "bacterial",
+        "fungal",
+        "parasitic",
+        "viral"
+      ]
+    }
+  }
+}

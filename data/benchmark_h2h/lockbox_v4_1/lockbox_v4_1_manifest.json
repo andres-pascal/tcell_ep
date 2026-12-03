@@ -1,0 +1,45 @@
+{
+  "lockbox_version": "3.0-cd4-v4.1-sealed-pre-code",
+  "sealed_utc": "2026-12-01T12:38:03.392866+00:00",
+  "protocol": "Sealed BEFORE any CD4+ v4.1 code edits; symmetric 0% 7-mer overlap with ALL prior CD4+ sets (DEV <=2023, Suite 1 2024, Lockbox 6C, ENTIRE Lockbox Suite 7, AND TLimmuno2 IMM+BA); evaluated ONCE blind after CD4+ v4.1 freeze.",
+  "universal_exclusion_peptides": 31787,
+  "universal_exclusion_7mers": 219891,
+  "cohorts": {
+    "lockbox_8a_cd4_tier1_direct": {
+      "file": "lockbox_8a_cd4_tier1_direct.tsv.gz",
+      "sha256": "fa4ba0006035cc539bd87d1bfc4da4d912ee49a2ad3d4ac9346922578d58aff8",
+      "n_total": 44,
+      "n_pos": 26,
+      "n_neg": 18,
+      "n_alleles": 19,
+      "n_alleles_intra_ge5": 1,
+      "n_neg_clusters": 10,
+      "min_pub_year": 1995,
+      "max_pub_year": 2025
+    },
+    "lockbox_8b_cd4_experimental_4digit": {
+      "file": "lockbox_8b_cd4_experimental_4digit.tsv.gz",
+      "sha256": "7d42e1e6eefcbc7a6663933e91050610fde6c3fc1c182d63b95443db024d05eb",
+      "n_total": 106,
+      "n_pos": 67,
+      "n_neg": 39,
+      "n_alleles": 21,
+      "n_alleles_intra_ge5": 1,
+      "n_neg_clusters": 22,
+      "min_pub_year": 1997,
+      "max_pub_year": 2023
+    },
+    "lockbox_8c_cd4_promiscuous_virgin": {
+      "file": "lockbox_8c_cd4_promiscuous_virgin.tsv.gz",
+      "sha256": "4c2537490954d902b52bce8aaf1a60a770a6ebfcc8fff7ede6dfe463cc7f5bf1",
+      "n_total": 163,
+      "n_pos": 69,
+      "n_neg": 94,
+      "n_alleles": 1,
+      "n_alleles_intra_ge5": 1,
+      "n_neg_clusters": 57,
+      "min_pub_year": 2024,
+      "max_pub_year": 2024
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "benchmark_version": "1.0-anti-contamination",
+  "timestamp_utc": "2026-11-30T22:03:53.139081+00:00",
+  "temporal_cutoff_year": 2024,
+  "suites": {
+    "suite1_cd8": {
+      "file": "suite1_cd8_prospective_2024.tsv.gz",
+      "sha256": "ab8a71e819f201c86404a7f2a00ed3a86d6844774da631fd12fb88cb4960ad12",
+      "n_total": 1271,
+      "n_pos": 895,
+      "n_neg": 376,
+      "n_alleles": 26,
+      "regimes": {
+        "viral": 658,
+        "cancer": 531,
+        "parasitic": 40,
+        "bacterial": 27,
+        "fungal": 15
+      }
+    },
+    "suite1_cd4": {
+      "file": "suite1_cd4_prospective_2024.tsv.gz",
+      "sha256": "54e1a73c5d079f34bb23dead56a9169a4729c9ded0bf49327fe405225b21d918",
+      "n_total": 158,
+      "n_pos": 128,
+      "n_neg": 30,
+      "n_alleles": 31,
+      "regimes": {
+        "viral": 104,
+        "cancer": 45,
+        "bacterial": 5,
+        "parasitic": 2,
+        "fungal": 2
+      }
+    },
+    "suite3a_manafest": {
+      "file": "suite3a_manafest_mt_wt.tsv.gz",
+      "sha256": "80ce3963346e959f7dd73ee2346f5e02e2015beca300d554f77c2b1b7d90c7b3",
+      "n_total": 837,
+      "n_pos": 167,
+      "n_neg": 670,
+      "n_alleles": 43,
+      "contamination_flags": {}
+    },
+    "suite3b_tesla_patients": {
+      "file": "suite3b_tesla_patients.tsv.gz",
+      "sha256": "355cadf6c459e6e34f652e124cf25a24eade3d6e76c764d99c21d01a22a758f6",
+      "n_total": 520,
+      "n_pos": 35,
+      "n_neg": 485,
+      "n_patients": 6,
+      "contamination_flags": {
+        "bigmhc_im": "CONTAMINATED_TESLA_TRANSFER_LEARNING"
+      }
+    },
+    "suite3c_tesla_full": {
+      "file": "suite3c_tesla_full.tsv.gz",
+      "sha256": "582a12ee0c29c963c05309c48a4dd88a9365cb15cabe140c48ddb61ec59fe98f",
+      "n_total": 711,
+      "n_pos": 33,
+      "n_neg": 678,
+      "n_alleles": 16,
+      "contamination_flags": {
+        "bigmhc_im": "CONTAMINATED_TESLA_TRANSFER_LEARNING"
+      }
+    },
+    "suite5_safety_cd8": {
+      "file": "suite5_safety_cd8.tsv.gz",
+      "sha256": "561c60117f0209d7bf1c8e3cef7425870426ef230f9870488a0876da79c2374c",
+      "n_total": 24,
+      "n_risk": 12
+    },
+    "suite5_safety_cd4": {
+      "file": "suite5_safety_cd4.tsv.gz",
+      "sha256": "58e24cf5b1eb0cf1d71a467ca795527d57f04943ef2b2cf944a42f3080bfd703",
+      "n_total": 11,
+      "n_risk": 5
+    },
+    "suite4_cd8_multiregime": {
+      "file": "data\\curated\\iedb_cd8_real.tsv.gz",
+      "sha256": "2b4c39f84567e5db35b2612f3c4157a7fda7387b308095192ca17ee04fe7923c",
+      "n_total": 4390,
+      "n_pos": 2850,
+      "contamination_flags": {
+        "external_pre2023_models": "CONTAINS_PRE2023_IEDB_USE_SUITE1_FOR_CLEAN_TIEBREAKER"
+      }
+    },
+    "suite4_cd4_multiregime": {
+      "file": "data\\curated\\iedb_cd4_real.tsv.gz",
+      "sha256": "aeda9918bb8bc609999f6b978d741c952f16b03f88ef43e64b37288860e03e60",
+      "n_total": 2685,
+      "n_pos": 1391,
+      "contamination_flags": {
+        "external_pre2023_models": "CONTAINS_PRE2023_IEDB_USE_SUITE1_FOR_CLEAN_TIEBREAKER"
+      }
+    }
+  }
+}

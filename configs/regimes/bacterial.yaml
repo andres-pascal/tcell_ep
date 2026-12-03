@@ -1,0 +1,50 @@
+regime: bacterial
+description: "Bacterias extracelulares e intracelulares: bifurcación obligatoria de localización y filtro contra microbiota comensal (pTreg / imprinting)."
+prior_prevalence:
+  cd8_presented: 0.14
+  cd4_presented: 0.20
+  max_penetrance_c: 0.55
+
+processing:
+  prefer_immunoproteasome: true
+  require_surface_for_cd8: false  # Nunca filtrar proteínas citosólicas/fagosómicas en CD8+
+  flag_nglycosylation_sequons: false
+  track_kinetic_phase: false
+
+tolerance:
+  koncz_optimal_distance: 0.55
+  koncz_bandwidth: 0.28
+  strict_eukaryotic_self_filter: false
+  check_microbiome_treg: true
+  use_dai_stratification: false
+  treg_janus_threshold: 2.5
+
+weights_cd8:
+  intercept: -1.35
+  presentation: 1.30
+  stability: 0.75
+  processing: 0.55
+  bulge_tcr: 0.55
+  tolerance_koncz: 0.85
+  foreignness: 0.35
+  omics_context: 0.40
+
+weights_cd4:
+  intercept: -1.15
+  presentation: 1.15
+  register_pfr: 0.50
+  apl_3d_processing: 0.75
+  dm_stability: 0.85
+  tolerance_koncz: 0.95
+  tb_linkage: 0.55
+
+warnings:
+  - "Evaluar riesgo de hiperconservación señuelo (lección Mtb Comas 2010) e imprinting no protector por colonización previa (lección S. aureus IsdB/V710)."
+
+memory_fate:
+  default_kinetics: acute_cleared
+  tcm_prior: 0.55
+  tfh_memory_prior: 0.50
+  constitutive_proteasome_trm_weight: 0.60
+  cd4_help_dependency: 0.70
+  exhaustion_sensitivity: 0.75

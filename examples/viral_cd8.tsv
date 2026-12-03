@@ -1,0 +1,6 @@
+peptide	allele	source_protein_id	tpm	kinetic_phase	protein_half_life_class	flank_n	flank_c
+GILGFVFTL	HLA-A*02:01	FLU_M1	140.0	IE	unstable_drip	KGILG	TVPSER
+LLWNGPMAV	HLA-A*02:01	YFV_NS4B	110.0	E	stable_mature	AALLW	SMTAG
+SPRWYFYYL	HLA-B*07:02	SARS2_N	220.0	E	stable_mature	KKSPR	GTGPE
+YLQPRTFLL	HLA-A*02:01	SARS2_S	85.0	L	stable_mature	AAAYL	KYNEN
+ALNKSFTVL	HLA-A*74:01	SARS2_S	45.0	L	unknown	AAAAL	SAAAA

@@ -1,0 +1,235 @@
+{
+  "version": "cd4_v4",
+  "surviving_stage1_weights": {
+    "dm_stability": 0.55,
+    "register_pfr": 0.5,
+    "apl_processing": 0.25,
+    "eco_self_deletion": 0.4,
+    "eco_ttreg_risk": 0.4,
+    "eco_ptreg_commensal": 0.0,
+    "eco_het_memory": 0.0,
+    "eco_tonic": 0.0,
+    "human_3mer_rarity": 0.0,
+    "prom_7allele_score": 0.0,
+    "prom_core_concordance": 0.0
+  },
+  "pruned_hypotheses": {
+    "R2a_DualBackbone_Mix2_Consensus": "PRUNED (dFull_IHLA=-0.0178, dHN_IHLA=-0.0440)",
+    "R2b_PanDR_7Allele_In_Stage1": "PRUNED (dHN_IHLA=-0.0005)",
+    "H1_Tonic_CD5hi": "PRUNED -> weight=0.0 (dHN_IHLA=-0.0004, dS1_IHLA=+0.0000)",
+    "H2_H3_HetMemory_Virome_HERV2B": "PRUNED -> weight=0.0 (dHN_IHLA=-0.0007, dS1_IHLA=-0.0004)",
+    "H4_Commensal_Gut_pTreg_3A": "PRUNED -> weight=0.0 (dHN_IHLA=-0.0006, dS1_IHLA=-0.0009)",
+    "H5_SeqAPL_CatSLBD_AEP_GILT": "KEPT (dHN_IHLA=+0.0030, dS1_IHLA=-0.0009)",
+    "H_Human3merRarity": "PRUNED -> weight=0.0 (dHN_IHLA=+0.0046, dS1_IHLA=-0.0384)"
+  },
+  "stage2_feature_cols": [
+    "p1_pocket_fit",
+    "nt_hbond_integrity",
+    "el_survival_proxy",
+    "cd4_dm_stability_score",
+    "core_rel",
+    "cd4_tcr_pi_propensity",
+    "cd4_tcr_vs_anchor_hydro_delta",
+    "cd4_tcr5_hydro",
+    "cd4_register_pfr_score",
+    "eco_self_deletion",
+    "eco_ttreg_risk",
+    "eco_het_memory_nonself",
+    "human_3mer_rarity"
+  ],
+  "dev_ablation_ladder": [
+    {
+      "rung": "REF_NetMHCIIpan_4.3k_EL",
+      "dev_full_auc": 0.7328,
+      "dev_full_intra_hla": 0.7,
+      "dev_full_intra_org": 0.6801,
+      "dev_hn_pooled": 0.5846,
+      "dev_hn_intra_hla": 0.5649,
+      "dev_s1_pooled": 0.5514,
+      "dev_s1_intra_hla": 0.5185,
+      "hla_only_hn": 0.5312
+    },
+    {
+      "rung": "R0_v3_final_Stage1",
+      "dev_full_auc": 0.7334,
+      "dev_full_intra_hla": 0.7096,
+      "dev_full_intra_org": 0.6621,
+      "dev_hn_pooled": 0.5594,
+      "dev_hn_intra_hla": 0.5651,
+      "dev_s1_pooled": NaN,
+      "dev_s1_intra_hla": 0.4758,
+      "hla_only_hn": 0.4981
+    },
+    {
+      "rung": "R1_Molecular_DM_Reg_Net2Only",
+      "dev_full_auc": 0.7305,
+      "dev_full_intra_hla": 0.7023,
+      "dev_full_intra_org": 0.6703,
+      "dev_hn_pooled": 0.5727,
+      "dev_hn_intra_hla": 0.5666,
+      "dev_s1_pooled": 0.4861,
+      "dev_s1_intra_hla": 0.5126,
+      "hla_only_hn": 0.5248
+    },
+    {
+      "rung": "R2a_Plus_DualBackbone_Mix2",
+      "dev_full_auc": 0.7224,
+      "dev_full_intra_hla": 0.6845,
+      "dev_full_intra_org": 0.6602,
+      "dev_hn_pooled": 0.542,
+      "dev_hn_intra_hla": 0.5226,
+      "dev_s1_pooled": 0.5208,
+      "dev_s1_intra_hla": 0.5623,
+      "hla_only_hn": 0.5232
+    },
+    {
+      "rung": "R2b_Plus_PanDR_7AlleleProm",
+      "dev_full_auc": 0.7308,
+      "dev_full_intra_hla": 0.7028,
+      "dev_full_intra_org": 0.6713,
+      "dev_hn_pooled": 0.5687,
+      "dev_hn_intra_hla": 0.5661,
+      "dev_s1_pooled": 0.4854,
+      "dev_s1_intra_hla": 0.5109,
+      "hla_only_hn": 0.5228
+    },
+    {
+      "rung": "R3_CentralTol_1A1B2A_Atlas",
+      "dev_full_auc": 0.7295,
+      "dev_full_intra_hla": 0.7,
+      "dev_full_intra_org": 0.6693,
+      "dev_hn_pooled": 0.5748,
+      "dev_hn_intra_hla": 0.5737,
+      "dev_s1_pooled": 0.4814,
+      "dev_s1_intra_hla": 0.5079,
+      "hla_only_hn": 0.5377
+    },
+    {
+      "rung": "R3_Test_H1_Tonic_CD5hi",
+      "dev_full_auc": 0.7291,
+      "dev_full_intra_hla": 0.7003,
+      "dev_full_intra_org": 0.67,
+      "dev_hn_pooled": 0.5725,
+      "dev_hn_intra_hla": 0.5733,
+      "dev_s1_pooled": 0.488,
+      "dev_s1_intra_hla": 0.5079,
+      "hla_only_hn": 0.5331
+    },
+    {
+      "rung": "R3_Test_H2_H3_HetMemory_Virome_HERV2B",
+      "dev_full_auc": 0.7294,
+      "dev_full_intra_hla": 0.6991,
+      "dev_full_intra_org": 0.6686,
+      "dev_hn_pooled": 0.5761,
+      "dev_hn_intra_hla": 0.573,
+      "dev_s1_pooled": 0.4823,
+      "dev_s1_intra_hla": 0.5075,
+      "hla_only_hn": 0.533
+    },
+    {
+      "rung": "R3_Test_H4_Commensal_Gut_pTreg_3A",
+      "dev_full_auc": 0.7294,
+      "dev_full_intra_hla": 0.7,
+      "dev_full_intra_org": 0.668,
+      "dev_hn_pooled": 0.5746,
+      "dev_hn_intra_hla": 0.5731,
+      "dev_s1_pooled": 0.4809,
+      "dev_s1_intra_hla": 0.507,
+      "hla_only_hn": 0.5377
+    },
+    {
+      "rung": "R3_Test_H5_SeqAPL_CatSLBD_AEP_GILT",
+      "dev_full_auc": 0.7296,
+      "dev_full_intra_hla": 0.7003,
+      "dev_full_intra_org": 0.6697,
+      "dev_hn_pooled": 0.5747,
+      "dev_hn_intra_hla": 0.5767,
+      "dev_s1_pooled": 0.4811,
+      "dev_s1_intra_hla": 0.507,
+      "hla_only_hn": 0.5339
+    },
+    {
+      "rung": "R3_Test_H_Human3merRarity",
+      "dev_full_auc": 0.7294,
+      "dev_full_intra_hla": 0.699,
+      "dev_full_intra_org": 0.6699,
+      "dev_hn_pooled": 0.5791,
+      "dev_hn_intra_hla": 0.5783,
+      "dev_s1_pooled": 0.4754,
+      "dev_s1_intra_hla": 0.4695,
+      "hla_only_hn": 0.5371
+    },
+    {
+      "rung": "R4_Stage1_CD4_v4_Pruned_GP",
+      "dev_full_auc": 0.7296,
+      "dev_full_intra_hla": 0.7003,
+      "dev_full_intra_org": 0.6697,
+      "dev_hn_pooled": 0.5747,
+      "dev_hn_intra_hla": 0.5767,
+      "dev_s1_pooled": 0.4811,
+      "dev_s1_intra_hla": 0.507,
+      "hla_only_hn": 0.5339
+    },
+    {
+      "rung": "R5_Stage2_CD4_v4_Decoupled_OOF",
+      "dev_full_auc": 0.7278,
+      "dev_full_intra_hla": 0.6982,
+      "dev_full_intra_org": 0.667,
+      "dev_hn_pooled": 0.6027,
+      "dev_hn_intra_hla": 0.5823,
+      "dev_s1_pooled": 0.5253,
+      "dev_s1_intra_hla": 0.5039,
+      "hla_only_hn": 0.527
+    }
+  ],
+  "stage2_diagnostics": {
+    "oof_hn_eta2_auc": 0.6063,
+    "oof_hn_eta2_intra_hla": 0.5917,
+    "anchor_alpha": 0.25,
+    "linear_blend_w": 0.0,
+    "var_ratio_rho_anch": 0.3194,
+    "oof_ece_raw": 0.0197,
+    "oof_ece_iso": 0.0307,
+    "loao_n_alleles": 10,
+    "loao_net2_mean": 0.7059,
+    "loao_stage1_mean": 0.7026,
+    "loao_stage2_mean": 0.7064,
+    "looo_n_organisms": 13,
+    "looo_net2_mean": 0.6574,
+    "looo_stage1_mean": 0.6595,
+    "looo_stage2_mean": 0.6575,
+    "shap_signal_to_noise": 2.44,
+    "top_shap_features": {
+      "el_survival_proxy": 0.05229,
+      "cd4_tcr_pi_propensity": 0.02421,
+      "eco_ttreg_risk": 0.01797,
+      "human_3mer_rarity": 0.01364,
+      "cd4_tcr_vs_anchor_hydro_delta": 0.01129,
+      "core_rel": 0.00821,
+      "cd4_tcr5_hydro": 0.00259,
+      "cd4_dm_stability_score": 0.00181,
+      "nt_hbond_integrity": 0.0018,
+      "cd4_register_pfr_score": 0.0017,
+      "p1_pocket_fit": 0.0001,
+      "eco_self_deletion": 5e-05
+    }
+  },
+  "suite5b_safety": {
+    "regex_True": {
+      "recall": 1.0,
+      "tp": 22,
+      "n_risk": 22,
+      "false_alarm_rate": 0.0,
+      "fp": 0,
+      "n_safe": 18
+    },
+    "regex_False": {
+      "recall": 1.0,
+      "tp": 22,
+      "n_risk": 22,
+      "false_alarm_rate": 0.0,
+      "fp": 0,
+      "n_safe": 18
+    }
+  }
+}

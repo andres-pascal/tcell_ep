@@ -1,0 +1,164 @@
+{
+  "version": "cd4_v4.1",
+  "cd4_ba_rescue_weight": 0.0,
+  "surviving_stage1_weights": {
+    "dm_stability": 0.55,
+    "register_pfr": 0.5,
+    "apl_processing": 0.25,
+    "eco_self_deletion": 0.4,
+    "eco_ttreg_risk": 0.4,
+    "eco_ptreg_commensal": 0.0,
+    "eco_het_memory": 0.0,
+    "eco_tonic": 0.0,
+    "human_3mer_rarity": 0.0,
+    "prom_7allele_score": 0.0,
+    "prom_core_concordance": 0.0
+  },
+  "stage2_feature_cols": [
+    "p1_pocket_fit",
+    "nt_hbond_integrity",
+    "ba_thermodynamic_stability",
+    "ba_el_joint_stability",
+    "ba_rescue_excess",
+    "cd4_dm_stability_score",
+    "core_rel",
+    "cd4_tcr_pi_propensity",
+    "cd4_tcr_vs_anchor_hydro_delta",
+    "cd4_tcr5_hydro",
+    "cd4_register_pfr_score",
+    "eco_self_deletion",
+    "eco_ttreg_risk",
+    "eco_het_memory_nonself",
+    "human_3mer_rarity"
+  ],
+  "train_prevalence": 0.51667,
+  "eta_gain": 1.5,
+  "platt_a": 0.73207,
+  "platt_b": 2.05658,
+  "dev_ablation_ladder": [
+    {
+      "rung": "REF_NetMHCIIpan_4.3k_EL",
+      "dev_full_auc": 0.7328,
+      "dev_full_intra_hla": 0.7,
+      "dev_full_intra_org": 0.6801,
+      "dev_hn_pooled": 0.5846,
+      "dev_hn_intra_hla": 0.5649,
+      "dev_s1_pooled": 0.5514,
+      "dev_s1_intra_hla": 0.5185,
+      "hla_only_hn": 0.5312
+    },
+    {
+      "rung": "REF_NetMHCIIpan_4.3k_BA",
+      "dev_full_auc": 0.6636,
+      "dev_full_intra_hla": 0.5949,
+      "dev_full_intra_org": 0.637,
+      "dev_hn_pooled": 0.4796,
+      "dev_hn_intra_hla": 0.4479,
+      "dev_s1_pooled": 0.6246,
+      "dev_s1_intra_hla": 0.6138,
+      "hla_only_hn": 0.5524
+    },
+    {
+      "rung": "V41_Stage1_JointDM_baRescue=0.00",
+      "dev_full_auc": 0.7292,
+      "dev_full_intra_hla": 0.6978,
+      "dev_full_intra_org": 0.6696,
+      "dev_hn_pooled": 0.571,
+      "dev_hn_intra_hla": 0.5641,
+      "dev_s1_pooled": 0.4867,
+      "dev_s1_intra_hla": 0.507,
+      "hla_only_hn": 0.536
+    },
+    {
+      "rung": "V41_Stage1_JointDM_baRescue=0.20",
+      "dev_full_auc": 0.7299,
+      "dev_full_intra_hla": 0.6866,
+      "dev_full_intra_org": 0.6727,
+      "dev_hn_pooled": 0.5558,
+      "dev_hn_intra_hla": 0.5555,
+      "dev_s1_pooled": 0.4885,
+      "dev_s1_intra_hla": 0.4963,
+      "hla_only_hn": 0.536
+    },
+    {
+      "rung": "V41_Stage1_JointDM_baRescue=0.30",
+      "dev_full_auc": 0.7275,
+      "dev_full_intra_hla": 0.6787,
+      "dev_full_intra_org": 0.6736,
+      "dev_hn_pooled": 0.5471,
+      "dev_hn_intra_hla": 0.5428,
+      "dev_s1_pooled": 0.4928,
+      "dev_s1_intra_hla": 0.4798,
+      "hla_only_hn": 0.536
+    },
+    {
+      "rung": "V41_Stage1_JointDM_baRescue=0.40",
+      "dev_full_auc": 0.7247,
+      "dev_full_intra_hla": 0.6737,
+      "dev_full_intra_org": 0.6724,
+      "dev_hn_pooled": 0.5394,
+      "dev_hn_intra_hla": 0.5354,
+      "dev_s1_pooled": 0.4949,
+      "dev_s1_intra_hla": 0.482,
+      "hla_only_hn": 0.536
+    },
+    {
+      "rung": "V41_Stage2_Decoupled_OOF",
+      "dev_full_auc": 0.7284,
+      "dev_full_intra_hla": 0.6969,
+      "dev_full_intra_org": 0.6701,
+      "dev_hn_pooled": 0.609,
+      "dev_hn_intra_hla": 0.5863,
+      "dev_s1_pooled": 0.5385,
+      "dev_s1_intra_hla": 0.5359,
+      "hla_only_hn": 0.5297
+    }
+  ],
+  "stage2_diagnostics": {
+    "oof_hn_eta2_auc": 0.6244,
+    "oof_hn_eta2_intra_hla": 0.5976,
+    "ba_monotonicity_violations": 0,
+    "anchor_alpha": 0.25,
+    "linear_blend_w": 0.0,
+    "var_ratio_rho_anch": 0.2914,
+    "oof_ece_raw": 0.0258,
+    "oof_ece_iso": 0.0349,
+    "loao_n_alleles": 10,
+    "loao_net2_mean": 0.7059,
+    "loao_stage1_mean": 0.7014,
+    "loao_stage2_mean": 0.7055,
+    "looo_n_organisms": 13,
+    "looo_net2_mean": 0.6574,
+    "looo_stage1_mean": 0.66,
+    "looo_stage2_mean": 0.6594,
+    "shap_signal_to_noise": 2.505,
+    "top_shap_features": {
+      "eco_ttreg_risk": 0.02844,
+      "cd4_tcr_pi_propensity": 0.01969,
+      "human_3mer_rarity": 0.01741,
+      "cd4_tcr_vs_anchor_hydro_delta": 0.01452,
+      "core_rel": 0.01357,
+      "cd4_dm_stability_score": 0.00561,
+      "cd4_register_pfr_score": 0.00458,
+      "cd4_tcr5_hydro": 0.00188,
+      "nt_hbond_integrity": 0.0015,
+      "ba_el_joint_stability": 0.00026,
+      "eco_self_deletion": 0.00015,
+      "ba_rescue_excess": 3e-05
+    }
+  },
+  "suite5b_safety": {
+    "regex_True": {
+      "recall": 1.0,
+      "tp": 22,
+      "fp": 0,
+      "fa_rate": 0.0
+    },
+    "regex_False": {
+      "recall": 1.0,
+      "tp": 22,
+      "fp": 0,
+      "fa_rate": 0.0
+    }
+  }
+}

@@ -1,0 +1,51 @@
+regime: cancer
+description: "Neoantígenos tumorales y TAAs: contraste MT vs WT con enrutamiento IsAnchor (DAI) vs TCR-facing, compuerta multi-ómica (TPM*VAF, CCF, HLA-LOH/B2M) y seguridad scRNA-seq."
+prior_prevalence:
+  cd8_presented: 0.05
+  cd4_presented: 0.08
+  max_penetrance_c: 0.45
+
+processing:
+  prefer_immunoproteasome: true
+  require_surface_for_cd8: false
+  flag_nglycosylation_sequons: true
+  differentiate_direct_vs_cross_priming: true
+
+tolerance:
+  koncz_optimal_distance: 0.52
+  koncz_bandwidth: 0.26
+  strict_eukaryotic_self_filter: true
+  check_microbiome_treg: false
+  use_dai_stratification: true
+  treg_janus_threshold: 2.0
+
+weights_cd8:
+  intercept: -2.10
+  presentation: 1.40
+  stability: 0.90
+  processing: 0.50
+  bulge_tcr: 0.75
+  tolerance_koncz: 1.25
+  foreignness: 0.45
+  omics_context: 1.10
+
+weights_cd4:
+  intercept: -1.95
+  presentation: 1.25
+  register_pfr: 0.55
+  apl_3d_processing: 0.65
+  dm_stability: 0.85
+  tolerance_koncz: 1.25
+  tb_linkage: 0.20
+
+warnings:
+  - "Sin WES/RNA-seq tumoral no se descartan HLA-LOH (~17-40%), mutaciones B2M/JAK/TAP ni silenciamiento epigenético."
+
+memory_fate:
+  default_kinetics: tumor_microenvironment
+  tcm_prior: 0.40
+  tfh_memory_prior: 0.35
+  constitutive_proteasome_trm_weight: 0.75
+  cd4_help_dependency: 0.85
+  exhaustion_sensitivity: 1.25
+  truncal_ccf_persistence_weight: 0.60

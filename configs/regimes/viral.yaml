@@ -1,0 +1,50 @@
+regime: viral
+description: "Patógenos virales: síntesis intracelular (CD8+ inmunoproteasoma/estabilidad) y cooperación Tfh-B hacia glicoproteínas de superficie (CD4+)."
+prior_prevalence:
+  cd8_presented: 0.22
+  cd4_presented: 0.25
+  max_penetrance_c: 0.65
+
+processing:
+  prefer_immunoproteasome: true
+  require_surface_for_cd8: false
+  flag_nglycosylation_sequons: true
+  track_kinetic_phase: true  # IE > E >> L
+
+tolerance:
+  koncz_optimal_distance: 0.58
+  koncz_bandwidth: 0.28
+  strict_eukaryotic_self_filter: false
+  check_microbiome_treg: false
+  use_dai_stratification: false
+  treg_janus_threshold: 3.0
+
+weights_cd8:
+  intercept: -1.15
+  presentation: 1.35
+  stability: 0.85
+  processing: 0.55
+  bulge_tcr: 0.65
+  tolerance_koncz: 0.75
+  foreignness: 0.45
+  omics_context: 0.30
+
+weights_cd4:
+  intercept: -1.10
+  presentation: 1.20
+  register_pfr: 0.55
+  apl_3d_processing: 0.70
+  dm_stability: 0.85
+  tolerance_koncz: 0.80
+  tb_linkage: 0.60
+
+warnings:
+  - "Revisar fase cinética viral (IE/E/L) y evasinas MHC-I activas (ej. US2/11, Nef, ORF8)."
+
+memory_fate:
+  default_kinetics: acute_cleared
+  tcm_prior: 0.62
+  tfh_memory_prior: 0.58
+  constitutive_proteasome_trm_weight: 0.65
+  cd4_help_dependency: 0.75
+  exhaustion_sensitivity: 0.45

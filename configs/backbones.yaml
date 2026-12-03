@@ -1,0 +1,59 @@
+# Configuration for HLA presentation backbone adapters and optional CPU 3D modeling (native Linux / WSL2 / Docker / external TSV)
+# Override locally via `configs/local_backbones.yaml` (gitignored) or environment variables (NETMHCPAN_BIN, NETMHCIIPAN_BIN, etc.).
+execution:
+  mode: auto  # auto | native | wsl2 | docker | external_only
+  wsl_distro: Ubuntu-24.04
+  docker_image: null
+  threads: 4
+  allow_live_external_apis: false  # Disabled for deterministic reproducible runs
+
+academic_backbones:
+  netmhcpan:
+    enabled: true
+    version: "4.2f"
+    binary_path: "$HOME/tcell_tools/dtu/netMHCpan-4.2/netMHCpan"
+    sha256: "4C90ACADE14C3304A61D3C3C00E873D98C45928723A5D6A7401811436341A6BF"
+  netmhciipan:
+    enabled: true
+    version: "4.3k"
+    binary_path: "$HOME/tcell_tools/dtu/netMHCIIpan-4.3/netMHCIIpan"
+    sha256: "4B3AD49D3063065E0C0A293A64B7DEC4BB363F52DC1162DECE19EEAFA4EBF9C3"
+  netmhcstabpan:
+    enabled: true
+    version: "1.0c"
+    binary_path: "$HOME/tcell_tools/dtu/netMHCstabpan-1.0/netMHCstabpan"
+    sha256: "43AF71727CC63120A061B09B64E792F776F44059CC7D9A6AD4FECEF27D2F043F"
+  mixmhcpred:
+    enabled: false
+    version: "3.0"
+    binary_path: "$HOME/tcell_tools/gfeller/MixMHCpred/MixMHCpred"
+    sha256: null
+  mixmhc2pred:
+    enabled: false  # Kept off in primary consensus (DEV ablation R2a showed 50/50 blend diluted NetMHCIIpan-4.3k); used directly for Pan-DR 7-allele promiscuity!
+    version: "2.1"
+    binary_path: "$HOME/tcell_tools/benchmarks/MixMHC2pred-2.1_unzipped/MixMHC2pred_unix"
+    sha256: null
+
+opensource_backbones:
+  mhcflurry:
+    enabled: false
+    version: "2.0"
+  pepsickle:
+    enabled: true
+    proteasome_mode: auto  # constitutive | immunoproteasome | auto
+
+structure3d:
+  pandora:
+    enabled: true
+    version: "2.1.0b2"
+    modeller_version: "10.8"
+    binary_path: "$HOME/miniconda3/envs/tcell_bio/bin/pandora-run"
+    loop_models: 2
+    clip_c_domain: true
+
+hla_policy:
+  allow_2digit_expansion: false
+  exclude_dq_trans_only: true
+  enable_dp_inverted_binding: true
+  imgt_hla_version: "3.56.0"
+  imgt_hla_sha256: "builtin-curated-v1"

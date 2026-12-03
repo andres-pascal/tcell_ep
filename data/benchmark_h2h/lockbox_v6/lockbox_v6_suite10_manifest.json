@@ -1,0 +1,71 @@
+{
+  "lockbox_version": "6.0-suite10-twoclass-sealed-pre-code",
+  "sealed_utc": "2026-12-01T20:12:34.207649+00:00",
+  "protocol": "Sealed BEFORE any v6.0 code edits; strictly Direct Ex Vivo via IEDB /tcell_export (ZERO Primary induction in vitro, ZERO Engineered, ZERO predicted MHC restriction); strictly TWO-CLASS studies (10A-10D) + continuous multi-donor k>=5 r/k (10E); strict separation of FOREIGN vs AUTOIMMUNE SELF; 0% overlap with ALL DEV and Suites 1-9.",
+  "cohorts": {
+    "lockbox_10a_cd8_foreign_twoclass": {
+      "file": "lockbox_10a_cd8_foreign_twoclass.tsv.gz",
+      "track": "cd8",
+      "promiscuous": false,
+      "sha256": "8a2b7050d0111f7c5e2075f0e77c28c695810df5fa348d74f06cca8bb617e335",
+      "n_total": 269,
+      "n_pos": 120,
+      "n_neg": 149,
+      "n_studies": 7,
+      "n_alleles": 15,
+      "n_with_donor_counts": 107
+    },
+    "lockbox_10b_cd4_foreign_twoclass": {
+      "file": "lockbox_10b_cd4_foreign_twoclass.tsv.gz",
+      "track": "cd4",
+      "promiscuous": false,
+      "sha256": "39e68c19796a3213e4b2b27976747313cc6adc29f5c51afbbe04f2bf2a04e7ba",
+      "n_total": 37,
+      "n_pos": 26,
+      "n_neg": 11,
+      "n_studies": 2,
+      "n_alleles": 6,
+      "n_with_donor_counts": 0,
+      "culture_conditions": {
+        "Cell Line / Clone": 31,
+        "unknown": 6
+      }
+    },
+    "lockbox_10c_cd4_promiscuous_foreign_twoclass": {
+      "file": "lockbox_10c_cd4_promiscuous_foreign_twoclass.tsv.gz",
+      "track": "cd4",
+      "promiscuous": true,
+      "sha256": "44001c093280c8a25e9deab6962423c8a9870cdd24007b9a0fa0cdf582768d21",
+      "n_total": 282,
+      "n_pos": 142,
+      "n_neg": 140,
+      "n_studies": 10,
+      "n_alleles": 1,
+      "n_with_donor_counts": 240
+    },
+    "lockbox_10d_cd4_autoimmune_self": {
+      "file": "lockbox_10d_cd4_autoimmune_self.tsv.gz",
+      "track": "cd4",
+      "promiscuous": true,
+      "sha256": "40780dd26e0da8f5cb837b192b58b0d2adea8482f6baa581d46d8b8e92be279b",
+      "n_total": 26,
+      "n_pos": 10,
+      "n_neg": 16,
+      "n_studies": 2,
+      "n_alleles": 2,
+      "n_with_donor_counts": 6
+    },
+    "lockbox_10e_multidonor_rk_cd8": {
+      "file": "lockbox_10e_multidonor_rk_cd8.tsv.gz",
+      "track": "cd8",
+      "promiscuous": false,
+      "sha256": "f070239dffca1786b57f447ef9a3d7896862aa6e3b8ed0c8fd9b4391b669732d",
+      "n_total": 456,
+      "n_pos": 58,
+      "n_neg": 398,
+      "n_studies": 48,
+      "n_alleles": 31,
+      "n_with_donor_counts": 456
+    }
+  }
+}

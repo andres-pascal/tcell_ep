@@ -1,0 +1,6 @@
+peptide	allele	source_protein_id	subcellular_loc	kinetic_phase	flank_n	flank_c
+AAFWYQKMWIKALAA	HLA-DRB1*01:01	ALS3_INVASIVE	surface	invasive_stage	KKAA	GGKK
+IINEPTAAAIAYGLD	HLA-DRB1*01:01	FUNGAL_HSP70	cytosolic	invasive_stage	AAII	DKKV
+PAVLQSSGLYSLSSV	HLA-DRB1*04:01	TREG_MIMIC_TEST	secreted	invasive_stage	KKPA	VVTV
+AAKFDEALVFKAAAA	HLA-DPA1*02:02-DPB1*02:02	FUNGAL_WALL_DP	surface	invasive_stage	GGAA	KKGG
+AAKFDEALVFKAAAA	HLA-DQA1*01:02-DQB1*02:01	DQ_TRANS_TEST	surface	invasive_stage	GGAA	KKGG

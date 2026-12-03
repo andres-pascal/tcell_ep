@@ -1,0 +1,51 @@
+regime: fungal
+description: "Hongos eucariotas: estricto filtro de homología TCR-facing contra proteoma humano, estadio invasivo/germinativo y control de glicosilación/Th17."
+prior_prevalence:
+  cd8_presented: 0.10
+  cd4_presented: 0.16
+  max_penetrance_c: 0.50
+
+processing:
+  prefer_immunoproteasome: true
+  require_surface_for_cd8: false
+  flag_nglycosylation_sequons: true
+  track_kinetic_phase: false
+  require_invasive_stage_annotation: true
+
+tolerance:
+  koncz_optimal_distance: 0.62
+  koncz_bandwidth: 0.25
+  strict_eukaryotic_self_filter: true
+  check_microbiome_treg: true
+  use_dai_stratification: false
+  treg_janus_threshold: 2.0
+
+weights_cd8:
+  intercept: -1.45
+  presentation: 1.25
+  stability: 0.70
+  processing: 0.50
+  bulge_tcr: 0.55
+  tolerance_koncz: 1.15
+  foreignness: 0.30
+  omics_context: 0.35
+
+weights_cd4:
+  intercept: -1.25
+  presentation: 1.10
+  register_pfr: 0.50
+  apl_3d_processing: 0.85
+  dm_stability: 0.85
+  tolerance_koncz: 1.20
+  tb_linkage: 0.55
+
+warnings:
+  - "Patógeno eucariota: verificar exposición post-hidrofobina/manano en estadio invasivo y riesgo de inmunopatología cruzada Th17 (lección Candida-Aspergillus)."
+
+memory_fate:
+  default_kinetics: acute_cleared
+  tcm_prior: 0.48
+  tfh_memory_prior: 0.45
+  constitutive_proteasome_trm_weight: 0.55
+  cd4_help_dependency: 0.75
+  exhaustion_sensitivity: 0.70

@@ -1,0 +1,5 @@
+peptide	wt_peptide	allele	source_protein_id	tpm	vaf	ccf	hla_loh_lost	is_oncogene	protein_half_life_class
+KLQGWVFTL	KLQGDVFTL	HLA-A*02:01	TP53_TCR_FACING	90.0	0.45	0.95	False	True	stable_mature
+KLMGDVFTL	KDQGDVFTL	HLA-A*02:01	KRAS_ANCHOR_DAI	75.0	0.40	0.90	False	True	stable_mature
+KLQGWVFTL	KLQGDVFTL	HLA-A*02:01	TP53_HLA_LOH_GHOST	90.0	0.45	0.95	True	True	stable_mature
+KVAELVHFL	KVAELVHFL	HLA-A*02:01	MAGEA3_NEURON_RISK	60.0	0.50	0.80	False	False	stable_mature

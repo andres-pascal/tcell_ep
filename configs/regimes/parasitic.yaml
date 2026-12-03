@@ -1,0 +1,52 @@
+regime: parasitic
+description: "Parásitos protozoos y helmintos: filtro duro anti-señuelos LCR/tándem, compuerta de estadio humano, alta vigilancia de tolerancia eucariota e IgE endémica."
+prior_prevalence:
+  cd8_presented: 0.08
+  cd4_presented: 0.14
+  max_penetrance_c: 0.48
+
+processing:
+  prefer_immunoproteasome: true
+  require_surface_for_cd8: false
+  flag_nglycosylation_sequons: true
+  filter_low_complexity_repeats: true
+  min_shannon_entropy: 2.15
+  require_human_stage_expression: true
+
+tolerance:
+  koncz_optimal_distance: 0.62
+  koncz_bandwidth: 0.25
+  strict_eukaryotic_self_filter: true
+  check_microbiome_treg: true
+  use_dai_stratification: false
+  treg_janus_threshold: 2.0
+
+weights_cd8:
+  intercept: -1.55
+  presentation: 1.25
+  stability: 0.75
+  processing: 0.50
+  bulge_tcr: 0.55
+  tolerance_koncz: 1.15
+  foreignness: 0.35
+  omics_context: 0.55
+
+weights_cd4:
+  intercept: -1.30
+  presentation: 1.10
+  register_pfr: 0.50
+  apl_3d_processing: 0.80
+  dm_stability: 0.85
+  tolerance_koncz: 1.20
+  tb_linkage: 0.55
+
+warnings:
+  - "Excluir señuelos de baja complejidad/repeticiones en tándem (NANP/SAPA), validar expresión en el estadio humano vulnerable y auditar riesgo de IgE endémica en helmintos (Na-ASP-2)."
+
+memory_fate:
+  default_kinetics: chronic_persistent
+  tcm_prior: 0.45
+  tfh_memory_prior: 0.50
+  constitutive_proteasome_trm_weight: 0.55
+  cd4_help_dependency: 0.80
+  exhaustion_sensitivity: 0.95

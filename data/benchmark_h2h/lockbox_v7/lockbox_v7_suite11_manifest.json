@@ -1,0 +1,55 @@
+{
+  "lockbox_version": "7.0-suite11-twoclass-sealed-pre-code",
+  "sealed_utc": "2026-12-01T21:52:22.824383+00:00",
+  "protocol": "Sealed BEFORE any v7.0 edits to src/; strictly 2-class foreign cohorts + multi-donor k>=5; 0% overlap with ALL DEV and Suites 1-10.",
+  "cohorts": {
+    "lockbox_11a_cd8_foreign_twoclass": {
+      "file": "lockbox_11a_cd8_foreign_twoclass.tsv.gz",
+      "track": "cd8",
+      "promiscuous": false,
+      "sha256": "3edc34ad2e423abc7fd2cd350ad4ffb299f82cd91431f72b09980f74249e1134",
+      "n_total": 149,
+      "n_pos": 77,
+      "n_neg": 72,
+      "n_studies": 6,
+      "n_alleles": 27,
+      "n_with_donor_counts": 111
+    },
+    "lockbox_11c_cd4_promiscuous_foreign_twoclass": {
+      "file": "lockbox_11c_cd4_promiscuous_foreign_twoclass.tsv.gz",
+      "track": "cd4",
+      "promiscuous": true,
+      "sha256": "7b46daa40c4303568280e31ca3d04d1c8c78aa8c78c5e3a9a00c15ef1e17de96",
+      "n_total": 569,
+      "n_pos": 199,
+      "n_neg": 370,
+      "n_studies": 13,
+      "n_alleles": 1,
+      "n_with_donor_counts": 443
+    },
+    "lockbox_11d_multidonor_rk_cd8": {
+      "file": "lockbox_11d_multidonor_rk_cd8.tsv.gz",
+      "track": "cd8",
+      "promiscuous": false,
+      "sha256": "51269bcaf784dd6d45a2b3f4fa14f1e707744c1155844a600b8effc94005302f",
+      "n_total": 200,
+      "n_pos": 162,
+      "n_neg": 38,
+      "n_studies": 30,
+      "n_alleles": 17,
+      "n_with_donor_counts": 200
+    },
+    "lockbox_11b_cd4_foreign_twoclass": {
+      "file": "lockbox_11b_cd4_foreign_twoclass.tsv.gz",
+      "track": "cd4",
+      "promiscuous": false,
+      "sha256": "9a3d2bdb24509b364445104d4f25b33003a47c8e1b5f10369a4192595d51c3d9",
+      "n_total": 156,
+      "n_pos": 97,
+      "n_neg": 59,
+      "n_studies": 2,
+      "n_alleles": 12,
+      "n_with_donor_counts": 8
+    }
+  }
+}

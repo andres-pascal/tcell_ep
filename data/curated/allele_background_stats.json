@@ -1,0 +1,138 @@
+{
+  "cd8": {
+    "HLA-A*02:01": {
+      "log_thalf_med": 0.1133,
+      "log_thalf_iqr": 0.0878
+    },
+    "HLA-A*01:01": {
+      "log_thalf_med": 0.1044,
+      "log_thalf_iqr": 0.0536
+    },
+    "HLA-A*03:01": {
+      "log_thalf_med": 0.1044,
+      "log_thalf_iqr": 0.0536
+    },
+    "HLA-A*11:01": {
+      "log_thalf_med": 0.1133,
+      "log_thalf_iqr": 0.073
+    },
+    "HLA-A*24:02": {
+      "log_thalf_med": 0.0862,
+      "log_thalf_iqr": 0.05
+    },
+    "HLA-A*68:01": {
+      "log_thalf_med": 0.1044,
+      "log_thalf_iqr": 0.0536
+    },
+    "HLA-B*07:02": {
+      "log_thalf_med": 0.1222,
+      "log_thalf_iqr": 0.0786
+    },
+    "HLA-B*08:01": {
+      "log_thalf_med": 0.0953,
+      "log_thalf_iqr": 0.05
+    },
+    "HLA-B*15:01": {
+      "log_thalf_med": 0.1398,
+      "log_thalf_iqr": 0.1108
+    },
+    "HLA-B*35:01": {
+      "log_thalf_med": 0.1222,
+      "log_thalf_iqr": 0.0702
+    },
+    "HLA-B*40:01": {
+      "log_thalf_med": 0.1133,
+      "log_thalf_iqr": 0.0708
+    },
+    "HLA-B*44:02": {
+      "log_thalf_med": 0.1222,
+      "log_thalf_iqr": 0.0702
+    },
+    "HLA-B*57:01": {
+      "log_thalf_med": 0.1044,
+      "log_thalf_iqr": 0.0628
+    },
+    "HLA-C*04:01": {
+      "log_thalf_med": 0.0862,
+      "log_thalf_iqr": 0.05
+    },
+    "HLA-C*06:02": {
+      "log_thalf_med": 0.1044,
+      "log_thalf_iqr": 0.05
+    },
+    "HLA-C*07:01": {
+      "log_thalf_med": 0.0862,
+      "log_thalf_iqr": 0.05
+    },
+    "HLA-C*07:02": {
+      "log_thalf_med": 0.0862,
+      "log_thalf_iqr": 0.05
+    }
+  },
+  "cd4": {
+    "HLA-DRB1*01:01": {
+      "delta_el_ba_med": -0.1604,
+      "delta_el_ba_iqr": 0.4157
+    },
+    "HLA-DRB1*03:01": {
+      "delta_el_ba_med": -0.0963,
+      "delta_el_ba_iqr": 0.321
+    },
+    "HLA-DRB1*04:01": {
+      "delta_el_ba_med": -0.1264,
+      "delta_el_ba_iqr": 0.3773
+    },
+    "HLA-DRB1*07:01": {
+      "delta_el_ba_med": -0.1002,
+      "delta_el_ba_iqr": 0.4008
+    },
+    "HLA-DRB1*11:01": {
+      "delta_el_ba_med": -0.0902,
+      "delta_el_ba_iqr": 0.3539
+    },
+    "HLA-DRB1*13:01": {
+      "delta_el_ba_med": -0.1474,
+      "delta_el_ba_iqr": 0.4202
+    },
+    "HLA-DRB1*15:01": {
+      "delta_el_ba_med": -0.0771,
+      "delta_el_ba_iqr": 0.3731
+    },
+    "HLA-DQA1*05:01-DQB1*02:01": {
+      "delta_el_ba_med": 0.0072,
+      "delta_el_ba_iqr": 0.2841
+    },
+    "HLA-DQA1*03:01-DQB1*03:02": {
+      "delta_el_ba_med": 0.0167,
+      "delta_el_ba_iqr": 0.3019
+    },
+    "HLA-DQA1*01:02-DQB1*06:02": {
+      "delta_el_ba_med": 0.0019,
+      "delta_el_ba_iqr": 0.3132
+    },
+    "HLA-DPA1*01:03-DPB1*04:01": {
+      "delta_el_ba_med": -0.0141,
+      "delta_el_ba_iqr": 0.3287
+    },
+    "HLA-DPA1*01:03-DPB1*02:01": {
+      "delta_el_ba_med": -0.0039,
+      "delta_el_ba_iqr": 0.3522
+    },
+    "HLA-DPA1*01:03-DPB1*04:02": {
+      "delta_el_ba_med": -0.0152,
+      "delta_el_ba_iqr": 0.3269
+    },
+    "HLA-DPA1*02:01-DPB1*01:01": {
+      "delta_el_ba_med": 0.0158,
+      "delta_el_ba_iqr": 0.5022
+    },
+    "HLA-DPA1*02:01-DPB1*05:01": {
+      "delta_el_ba_med": 0.009,
+      "delta_el_ba_iqr": 0.3902
+    },
+    "HLA-DPA1*02:02-DPB1*02:02": {
+      "delta_el_ba_med": 0.0035,
+      "delta_el_ba_iqr": 0.3534
+    }
+  }
+}
